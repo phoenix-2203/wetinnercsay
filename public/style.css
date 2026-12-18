@@ -120,7 +120,16 @@ h2 { font-size: 19px; margin: 22px 0 6px; letter-spacing: -0.01em; }
 
 figure.row { margin: 10px 0 0; }
 figure.row > a { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-figure.row img { display: block; height: auto; min-width: 860px; width: 100%; }
+figure.row img { display: block; height: auto; width: 100%; }
+/* On a phone the row is too wide to read, so show its left and right halves
+   one above the other, each at double size. */
+.half { display: block; overflow: hidden; }
+.half.right { display: none; }
+@media (max-width: 700px) {
+  .half.right { display: block; border-top: 1px dashed var(--line); }
+  figure.row .half img { width: 200%; max-width: none; }
+  figure.row .half.right img { margin-left: -100%; }
+}
 figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 figcaption a { color: var(--green-2); font-weight: 600; }
 .ocr { font-style: italic; }

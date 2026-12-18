@@ -88,14 +88,15 @@ function card(row, data) {
     <p class="where">${esc(row.location)}${row.streets ? ` · ${esc(row.streets)}` : ''}</p>
     ${v.line ? `<p class="verdict">${v.line}</p>` : ''}
     <figure class="row">
-      <a href="${esc(pdf)}" target="_blank" rel="noopener" title="Open the order at this page">
-        <img src="${esc(row.img)}" alt="Row ${row.sn} of ${esc(order.order_no)}, page ${row.page}, as printed" loading="lazy">
+      <a href="${esc(row.img)}" target="_blank" rel="noopener" title="Open the row picture full size">
+        <span class="half"><img src="${esc(row.img)}" alt="Row ${row.sn} of ${esc(order.order_no)}, page ${row.page}, as printed" loading="lazy"></span>
+        <span class="half right" aria-hidden="true"><img src="${esc(row.img)}" alt="" loading="lazy"></span>
       </a>
       <figcaption>
         The row as printed in <b>${esc(order.order_no)}</b> (${esc(order.regulator)}), page ${row.page},
         row ${row.sn}. In force from ${fmtDate(order.effective)}.
         ${order.measured && row.section !== 'list' ? `Hours measured over ${esc(period(order.measured))}.` : ''}
-        <a href="${esc(pdf)}" target="_blank" rel="noopener">Open the order</a>
+        Tap the picture to zoom. <a href="${esc(pdf)}" target="_blank" rel="noopener">Open the order</a>
         <br><button type="button" class="link" data-use="${esc(row.id)}">Use this feeder in my complaint</button>
         ${row.ocr ? '<br><span class="ocr">NERC published this order as a scan, so the text above was read by OCR. The picture is the original.</span>' : ''}
       </figcaption>
