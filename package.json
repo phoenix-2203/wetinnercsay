@@ -1,0 +1,13 @@
+{
+  "name": "wetinnercsay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What NERC's and LASERC's own orders say about your street's electricity feeder.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verify": "python3 scripts/verify.py",
+    "start": "python3 -m http.server 8000 -d public"
+  },
+  "license": "MIT"
+}
