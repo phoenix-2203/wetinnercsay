@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WetinNERCSay: what the regulator's own orders say about your light</title>
+  <meta name="description" content="Type your street and see what NERC's and LASERC's own orders say about your electricity feeder, your band and what your money should buy, with the row from the order.">
+  <meta name="theme-color" content="#0f3b2c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>Wetin<b>NERC</b>Say</span>
+    </a>
+    <p class="tag">What the regulator's own orders say about your light.</p>
+  </header>
+
+  <main>
+    <form id="ask" class="ask" autocomplete="off">
+      <label class="field">
+        <span>Your city or DisCo area</span>
+        <select id="area" required>
+          <option value="">Choose…</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Your street or area</span>
+        <input id="street" type="text" placeholder="e.g. Osborne Road" required>
+      </label>
+      <button type="submit">Wetin NERC say?</button>
+    </form>
+
+    <section id="answer" aria-live="polite"></section>
+  </main>
+
+  <footer class="foot">
+    <p>Not an official NERC or LASERC service. Every answer shows the row from the order it came from, so you can check it yourself.</p>
+  </footer>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
