@@ -1,0 +1,27 @@
+{
+  "_note": "Public orders this app reads. fetch_sources.py downloads each one into .cache/sources/ and checks its SHA-256.",
+  "lagos": [
+    {
+      "id": "laserc-ie-2026-10",
+      "regulator": "LASERC",
+      "disco": "IE Energy Lagos Limited (Ikeja Electric)",
+      "disco_short": "IE",
+      "title": "October 2026 Supplementary Tariff Order for IE Energy Lagos Limited",
+      "order_no": "LASERC/MKTR/016",
+      "effective": "2026-10-01",
+      "url": "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795448651737-LASERC-IEEL-IKEJA_October_2026-1-.pdf",
+      "sha256": "58214bd1a709bc1e4c6d3b44e27600c9b6fdbda13db614310108f275ded6965f"
+    },
+    {
+      "id": "laserc-epl-2026-11",
+      "regulator": "LASERC",
+      "disco": "Eko Power Limited (Eko DisCo)",
+      "disco_short": "Eko",
+      "title": "November 2026 Supplementary Tariff Order for Eko Power Limited",
+      "order_no": "LASERC/MKTR/018/2026",
+      "effective": "2026-11-01",
+      "url": "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf",
+      "sha256": "a34b7dd9c6ddcb61bfb36e49a1a5d3219bed1d389a78044f0aa290945a0b24a4"
+    }
+  ]
+}
