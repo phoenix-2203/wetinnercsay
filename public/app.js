@@ -2,6 +2,16 @@ import { AREAS, byId } from './lib/areas.js';
 import { search, sameFeeder } from './lib/search.js';
 import { unitsFor, unaccounted, naira, kwh, VAT } from './lib/money.js';
 import { RULES, BAND_HOURS } from './lib/rules.js';
+import { draftLetter } from './lib/letter.js';
+
+const DISCO_NAMES = {
+  IE: 'Ikeja Electric', Eko: 'Eko Electricity (Eko Power)', AEDC: 'Abuja Electricity Distribution Company (AEDC)',
+  IBEDC: 'Ibadan Electricity Distribution Company (IBEDC)', BEDC: 'Benin Electricity Distribution Company (BEDC)',
+  PHED: 'Port Harcourt Electricity Distribution Company (PHED)', EEDC: 'Enugu Electricity Distribution Company (EEDC)',
+  KEDCO: 'Kano Electricity Distribution Company (KEDCO)', KAEDC: 'Kaduna Electric', JED: 'Jos Electricity Distribution (JED)',
+  YEDC: 'Yola Electricity Distribution Company (YEDC)',
+};
+let state = null;
 
 const $ = (sel) => document.querySelector(sel);
 const areaSel = $('#area');
@@ -86,6 +96,7 @@ function card(row, data) {
         row ${row.sn}. In force from ${fmtDate(order.effective)}.
         ${order.measured && row.section !== 'list' ? `Hours measured over ${esc(period(order.measured))}.` : ''}
         <a href="${esc(pdf)}" target="_blank" rel="noopener">Open the order</a>
+        <br><button type="button" class="link" data-use="${esc(row.id)}">Use this feeder in my complaint</button>
         ${row.ocr ? '<br><span class="ocr">NERC published this order as a scan, so the text above was read by OCR. The picture is the original.</span>' : ''}
       </figcaption>
     </figure>
@@ -125,6 +136,29 @@ function moneySection(t, area, band, amount, units) {
     <tbody>${rows}</tbody></table>
     <p class="hint">Rates for ordinary (non-maximum-demand) customers, before 7.5% VAT. ${esc(table?.source || t._nerc_source)}</p>
   </section>`;
+}
+
+function letterSection() {
+  return `<section class="panel" id="letter">
+    <h2>Your complaint, ready to send</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" data-lang="en" aria-selected="true">English</button>
+      <button type="button" class="tab" data-lang="pcm" aria-selected="false">Pidgin</button>
+    </div>
+    <textarea id="letterText" rows="16" spellcheck="false"></textarea>
+    <button type="button" id="copy">Copy</button>
+    <p class="hint">Fill in the parts in [brackets]. Send it to your DisCo by email or through its customer care, and keep the ticket number.</p>
+  </section>`;
+}
+
+function renderLetter() {
+  if (!state) return;
+  const { area, data, q, rowId, lang, money } = state;
+  const row = data.feeders.find((r) => r.id === rowId) || null;
+  const order = row && data.orders.find((o) => o.id === row.order);
+  const disco = DISCO_NAMES[row ? order.disco_short : area.disco] || 'your DisCo';
+  $('#letterText').value = draftLetter({ lang, disco, regulator: area.regulator, street: q, row, order, money });
+  document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
 }
 
 function rulesSection(area) {
@@ -170,17 +204,31 @@ async function ask(e) {
   const unitsRaw = $('#units').value;
   const units = unitsRaw === '' ? null : parseFloat(unitsRaw);
   html += moneySection(t, area, band, amount, units);
+  html += letterSection();
   html += rulesSection(area);
   answer.innerHTML = html;
+  const rate = tariffFor(t, area)?.[band];
+  const money = amount && rate && units != null && !Number.isNaN(units)
+    ? { amount, band, rate, units, want: unitsFor(amount, rate), gap: unaccounted(amount, units, rate) } : null;
+  state = { area, data, q, rowId: res.matches[0]?.id, lang: state?.lang || 'en', money };
+  renderLetter();
   const url = new URL(location.href);
   url.searchParams.set('area', area.id);
   url.searchParams.set('q', q);
   history.replaceState(null, '', url);
 }
 
-answer.addEventListener('click', (e) => {
+answer.addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-q]');
-  if (b) { streetIn.value = b.dataset.q; ask(); }
+  if (b) { streetIn.value = b.dataset.q; ask(); return; }
+  const use = e.target.closest('button[data-use]');
+  if (use && state) { state.rowId = use.dataset.use; renderLetter(); $('#letter').scrollIntoView({ behavior: 'smooth' }); return; }
+  const tab = e.target.closest('button[data-lang]');
+  if (tab && state) { state.lang = tab.dataset.lang; renderLetter(); return; }
+  if (e.target.id === 'copy') {
+    try { await navigator.clipboard.writeText($('#letterText').value); e.target.textContent = 'Copied'; }
+    catch { $('#letterText').select(); }
+  }
 });
 $('#ask').addEventListener('submit', ask);
 
