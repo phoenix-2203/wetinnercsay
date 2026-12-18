@@ -30,6 +30,26 @@
         <span>Your street or area</span>
         <input id="street" type="text" placeholder="e.g. Osborne Road" required>
       </label>
+      <details class="more">
+        <summary>Add what you paid (optional)</summary>
+        <div class="grid3">
+          <label class="field">
+            <span>Your band</span>
+            <select id="band">
+              <option value="">Not sure</option>
+              <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Amount paid (₦)</span>
+            <input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="10000">
+          </label>
+          <label class="field">
+            <span>Units received (kWh)</span>
+            <input id="units" type="number" inputmode="decimal" min="0" step="any" placeholder="44.4">
+          </label>
+        </div>
+      </details>
       <button type="submit">Wetin NERC say?</button>
     </form>
 

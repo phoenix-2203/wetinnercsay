@@ -1,0 +1,22 @@
+{
+  "_about": "Naira per kWh for non-maximum-demand (ordinary) customers, by band. VAT is charged on top at 7.5%.",
+  "vat": 0.075,
+  "lagos-ie": {
+    "A": 209.50, "B": 62.48, "C": 45.80, "D": 31.24, "E": 31.24,
+    "source": "LASERC/MKTR/016 (IE, October 2026), tariff table, read from the PDF text"
+  },
+  "lagos-eko": {
+    "A": 209.50, "B": 61.00, "C": 48.53, "D": 32.48, "E": 32.44,
+    "source": "LASERC/MKTR/018/2026 (Eko Power, November 2026), tariff table, read from the PDF text"
+  },
+  "AEDC":  { "A": 209.50, "B": 63.35, "C": 51.79, "D": 33.95, "E": 32.88 },
+  "BEDC":  { "A": 209.50, "B": 68.56, "C": 56.91, "D": 41.20, "E": 41.21 },
+  "EEDC":  { "A": 209.50, "B": 66.47, "C": 53.78, "D": 36.49, "E": 36.20 },
+  "IBEDC": { "A": 209.50, "B": 67.25, "C": 56.40, "D": 32.44, "E": 32.26 },
+  "JED":   { "A": 209.50, "B": 63.26, "C": 52.83, "D": 40.12, "E": 39.90 },
+  "KAEDC": { "A": 209.50, "B": 62.63, "C": 51.12, "D": 35.41, "E": 35.41 },
+  "KEDCO": { "A": 209.50, "B": 65.29, "C": 47.57, "D": 32.02, "E": 31.88 },
+  "PHED":  { "A": 209.50, "B": 68.96, "C": 56.38, "D": 39.67, "E": 39.44 },
+  "YEDC":  { "A": 209.50, "B": 63.33, "C": 52.51, "D": 50.01, "E": null },
+  "_nerc_source": "NERC September 2026 supplementary orders, as tabulated in the naija-grid dataset (CC BY 4.0, data/reference/tariffs_non_md.csv). Spot check: AEDC's December 2026 order (ORDER/NERC/2026/122, tariff table on page 7, read by OCR) gives A 209.50, B 63.35, C 51.79, D 33.95, matching these."
+}

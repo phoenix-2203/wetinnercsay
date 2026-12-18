@@ -65,6 +65,10 @@ export function search(rows, query, { limit = 8 } = {}) {
   }
   const order = (a, b) => (STATUS_RANK[a.row.status] - STATUS_RANK[b.row.status])
     || (a.score - b.score) || (a.row.sn - b.row.sn);
+  // If some rows carry the whole phrase ("BAUCHI ROAD"), the rest only share a word.
+  if (q.length > 1 && matches.some((m) => m.score < 1)) {
+    for (let i = matches.length - 1; i >= 0; i -= 1) if (matches[i].score >= 1) matches.splice(i, 1);
+  }
   matches.sort(order);
   nearby.sort((a, b) => (a.score - b.score) || order(a, b));
   return {

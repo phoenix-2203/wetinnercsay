@@ -1,11 +1,15 @@
 import { AREAS, byId } from './lib/areas.js';
 import { search, sameFeeder } from './lib/search.js';
+import { unitsFor, unaccounted, naira, kwh, VAT } from './lib/money.js';
+import { RULES, BAND_HOURS } from './lib/rules.js';
 
 const $ = (sel) => document.querySelector(sel);
 const areaSel = $('#area');
 const streetIn = $('#street');
 const answer = $('#answer');
 const cache = new Map();
+let tariffs = null;
+const getTariffs = () => (tariffs ??= fetch('data/tariffs.json').then((r) => r.json()));
 
 for (const a of AREAS) {
   const o = document.createElement('option');
@@ -35,7 +39,6 @@ const fmtDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-NG'
 
 const period = (m) => m.replace(/\b(AVE|AVERAGE|PERFORMANCE|PERF|AVAILABILITY)\b/gi, '').replace(/\s+/g, ' ').trim();
 
-const BAND_HOURS = { A: 20, B: 16, C: 12, D: 8, E: 4 };
 
 function verdict(row, list) {
   const band = row.band || list.find((r) => r.band)?.band || '';
@@ -81,12 +84,56 @@ function card(row, data) {
       <figcaption>
         The row as printed in <b>${esc(order.order_no)}</b> (${esc(order.regulator)}), page ${row.page},
         row ${row.sn}. In force from ${fmtDate(order.effective)}.
-        ${order.measured ? `Hours measured over ${esc(period(order.measured))}.` : ''}
+        ${order.measured && row.section !== 'list' ? `Hours measured over ${esc(period(order.measured))}.` : ''}
         <a href="${esc(pdf)}" target="_blank" rel="noopener">Open the order</a>
         ${row.ocr ? '<br><span class="ocr">NERC published this order as a scan, so the text above was read by OCR. The picture is the original.</span>' : ''}
       </figcaption>
     </figure>
   </article>`;
+}
+
+function tariffFor(t, area) {
+  if (area.regulator === 'LASERC') return t[area.id] || (area.disco ? null : null);
+  return t[area.disco];
+}
+
+function moneySection(t, area, band, amount, units) {
+  const table = tariffFor(t, area);
+  const rows = Object.entries(BAND_HOURS).map(([b, h]) => {
+    const rate = table?.[b];
+    return `<tr${b === band ? ' class="me"' : ''}><td>Band ${b}</td><td>${h} h/day</td>
+      <td>${rate ? naira(rate) : '–'}</td>
+      <td>${rate && amount ? kwh(unitsFor(amount, rate)) : ''}</td></tr>`;
+  }).join('');
+  let out = '';
+  if (amount && band && table?.[band]) {
+    const rate = table[band];
+    const want = unitsFor(amount, rate);
+    out += `<p class="big">${naira(amount)} at Band ${band} (${naira(rate)}/kWh + ${VAT * 100}% VAT) should buy <b>${kwh(want)}</b>.</p>`;
+    if (units >= 0 && units !== null && !Number.isNaN(units)) {
+      const gap = unaccounted(amount, units, rate);
+      out += gap > 1
+        ? `<p class="big warnline">You received ${kwh(units)}. That leaves <b>${naira(gap)}</b> of your payment not turned into units. Ask your DisCo for the breakdown: debt recovery, a wrong band or a wrong tariff class are common reasons.</p>`
+        : `<p class="big okline">You received ${kwh(units)}, which matches what this payment should buy.</p>`;
+    }
+  }
+  const note = area.regulator === 'LASERC' && !area.disco
+    ? '<p class="hint">Pick Ikeja Electric or Eko area above to see your DisCo’s rates.</p>' : '';
+  return `<section class="panel">
+    <h2>What your money should buy</h2>${out}${note}
+    <table class="rates"><thead><tr><th>Band</th><th>Promise</th><th>Per kWh</th><th>${amount ? naira(amount) + ' buys' : ''}</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p class="hint">Rates for ordinary (non-maximum-demand) customers, before 7.5% VAT. ${esc(table?.source || t._nerc_source)}</p>
+  </section>`;
+}
+
+function rulesSection(area) {
+  return `<section class="panel">
+    <h2>Rules that apply wherever you live</h2>
+    ${RULES.map((r) => `<div class="rule"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>
+      ${r.lagos && area.regulator === 'LASERC' ? `<p><b>${esc(r.lagos)}</b></p>` : ''}
+      <p class="src">Source: ${esc(r.source)}</p></div>`).join('')}
+  </section>`;
 }
 
 function orderNotes(data) {
@@ -117,6 +164,13 @@ async function ask(e) {
         `<li><button type="button" class="link" data-q="${esc(r.location)}">${esc(r.location)}</button>: ${esc(r.streets.slice(0, 90))}</li>`).join('')}</ul>`;
     }
   }
+  const t = await getTariffs();
+  const band = $('#band').value || (res.matches[0]?.band ?? '');
+  const amount = parseFloat($('#amount').value) || 0;
+  const unitsRaw = $('#units').value;
+  const units = unitsRaw === '' ? null : parseFloat(unitsRaw);
+  html += moneySection(t, area, band, amount, units);
+  html += rulesSection(area);
   answer.innerHTML = html;
   const url = new URL(location.href);
   url.searchParams.set('area', area.id);
