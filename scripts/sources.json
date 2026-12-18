@@ -23,5 +23,116 @@
       "url": "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795618166292-newnewLASERC-EPL-November_2026-Supplementary-Order-Signed.pdf",
       "sha256": "a34b7dd9c6ddcb61bfb36e49a1a5d3219bed1d389a78044f0aa290945a0b24a4"
     }
+  ],
+  "nerc": [
+    {
+      "id": "nerc-aedc-2026-12",
+      "regulator": "NERC",
+      "disco": "Abuja Electricity Distribution Plc",
+      "disco_short": "AEDC",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Abuja Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/122",
+      "effective": "2026-12-01",
+      "states": "FCT, Kogi, Nasarawa, Niger",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+      "sha256": "fe54e609a2e23032859f7b870ba19b10381ac65e3e913ee3bb7fa1dba6b891dc"
+    },
+    {
+      "id": "nerc-ibedc-2026-12",
+      "regulator": "NERC",
+      "disco": "Ibadan Electricity Distribution Plc",
+      "disco_short": "IBEDC",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Ibadan Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/126",
+      "effective": "2026-12-01",
+      "states": "Oyo, Ogun, Osun, Kwara, parts of Niger, Ekiti, Kogi",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf",
+      "sha256": "a784853643df0d6be9b7c2264afe8ea06f451722c10ff7d98cab0e4a07793388"
+    },
+    {
+      "id": "nerc-bedc-2026-12",
+      "regulator": "NERC",
+      "disco": "Benin Electricity Distribution Plc",
+      "disco_short": "BEDC",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Benin Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/122 (as printed; file no. 123)",
+      "effective": "2026-12-01",
+      "states": "Edo, Delta, Ondo, Ekiti",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf",
+      "sha256": "f3fe9889a5752218067dcf8dd6fb9b98a4dadcb492dcb2deeb1d61f207a69c17"
+    },
+    {
+      "id": "nerc-eedc-2026-12",
+      "regulator": "NERC",
+      "disco": "Enugu Electricity Distribution Plc",
+      "disco_short": "EEDC",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Enugu Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/124",
+      "effective": "2026-12-01",
+      "states": "Abia, Anambra, Ebonyi, Enugu, Imo",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf",
+      "sha256": "6e66d4ccd879c466d65965926638a056a96bc59a609836522c1bdd63daf7d3f1",
+      "known_issue": "The feeder tables in this order (Appendix 2 onward, from page 11) repeat Benin DisCo's (BEDC) tables row for row: Warri, Sapele and Benin City feeders. They say nothing about Enugu DisCo feeders, so this app shows none from it. Checked on 18 December 2026 against BEDC's December 2026 order."
+    },
+    {
+      "id": "nerc-kedco-2026-12",
+      "regulator": "NERC",
+      "disco": "Kano Electricity Distribution Plc",
+      "disco_short": "KEDCO",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Kano Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/130",
+      "effective": "2026-12-01",
+      "states": "Kano, Jigawa, Katsina",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf",
+      "sha256": "8213d273062f1bad4cc20bcc5e9e54697c607962068ad741f61740f7be28d6bd"
+    },
+    {
+      "id": "nerc-phed-2026-12",
+      "regulator": "NERC",
+      "disco": "Port Harcourt Electricity Distribution Plc",
+      "disco_short": "PHED",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Port Harcourt Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/131",
+      "effective": "2026-12-01",
+      "states": "Rivers, Bayelsa, Cross River, Akwa Ibom",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf",
+      "sha256": "8e8b02cab2d2503cda09c09e4a6cdc9757b3d95b58b30d7204072ecfcfeea5ef"
+    },
+    {
+      "id": "nerc-jed-2026-12",
+      "regulator": "NERC",
+      "disco": "Jos Electricity Distribution Plc",
+      "disco_short": "JED",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Jos Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/128",
+      "effective": "2026-12-01",
+      "states": "Plateau, Bauchi, Benue, Gombe",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf",
+      "sha256": "d931f3fa74416af12d7339b4e33f4c6c6e6a13f239488bcc64e510a1c3814ebf"
+    },
+    {
+      "id": "nerc-yedc-2026-12",
+      "regulator": "NERC",
+      "disco": "Yola Electricity Distribution Plc",
+      "disco_short": "YEDC",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Yola Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/132",
+      "effective": "2026-12-01",
+      "states": "Adamawa, Taraba, Borno, Yobe",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf",
+      "sha256": "acc361450ed27d4d0c119355790d95222af063fa2310c8758aa838f20ff97e05"
+    },
+    {
+      "id": "nerc-kaedc-2026-12",
+      "regulator": "NERC",
+      "disco": "Kaduna Electricity Distribution Plc",
+      "disco_short": "KAEDC",
+      "title": "December 2026 Supplementary Order to the MYTO 2024 for Kaduna Electricity Distribution Plc",
+      "order_no": "ORDER/NERC/2026/129",
+      "effective": "2026-12-01",
+      "states": "Kaduna, Kebbi, Sokoto, Zamfara",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf",
+      "sha256": "4c8ab47b81777200034d92274e669ef9ed80bcde7ec2b20e8eb92e92fe912aaf"
+    }
   ]
 }
