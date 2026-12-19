@@ -128,7 +128,13 @@ python3 scripts/fetch_sources.py     # downloads the 11 orders, checks SHA-256
 python3 scripts/build_laserc.py      # Lagos (about 30 s)
 python3 scripts/build_nerc.py        # NERC scans (about 3 min on 2 cores)
 npm run verify                       # fresh download + anchor rows re-read from the PDFs
+npm run audit                        # every row, search, number and page checked; see below
 ```
+
+`npm run audit` runs two checkers and prints anything it finds:
+
+- [`scripts/audit.mjs`](scripts/audit.mjs) checks every row (names, bands, hours, pictures, S/N gaps), that every "compensate" feeder is found by its own street in its own area and never leaks into another area, the unit maths, every letter in both languages, that every number in the README, CLAIMS.md and the landing page matches the data, and wording we've ruled out.
+- [`scripts/audit_ui.py`](scripts/audit_ui.py) opens the site in Chrome: every area with a real street, a missing street and a vague word; 320 to 1280 px in light and dark; text contrast; image alt text; links; the maths and letter as a user sees them; and a script-injection attempt through the URL.
 
 What backs each statement in this README is listed in [CLAIMS.md](CLAIMS.md).
 
