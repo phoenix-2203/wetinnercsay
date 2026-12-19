@@ -32,12 +32,12 @@
 
   <section class="askband">
     <h1><span>Wetin</span> <span class="hl">dey your meter?</span></h1>
-    <p class="sub">Most prepaid meters keep your balance inside the meter, so no app can see it. Here you can find the code that shows it on your keypad.</p>
+    <p class="sub">Most prepaid meters keep your balance inside the meter, so no app can see it. Here you can find the code that shows it, and work out how long your units will last.</p>
   </section>
 
   <main class="answers">
     <section class="panel" id="code">
-      <h2>Your balance code</h2>
+      <h2>1 · Your balance code</h2>
       <form id="codeForm" autocomplete="off">
         <div class="ask one">
           <label class="field">
@@ -50,6 +50,33 @@
       <div id="codeOut" aria-live="polite"></div>
     </section>
 
+    <section class="panel" id="estimate">
+      <h2>2 · How long will my units last?</h2>
+      <p class="hint">Add what your meter shows now and then, and each token you load. After two readings, it works out how much you use a day and about how many days you have left.</p>
+      <form id="logForm" autocomplete="off">
+        <div class="grid3 log">
+          <label class="field">
+            <span>Date</span>
+            <input id="logDate" type="date" required>
+          </label>
+          <label class="field">
+            <span>What happened</span>
+            <select id="logType">
+              <option value="reading">Meter showed (balance)</option>
+              <option value="token">I loaded a token</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Units (kWh)</span>
+            <input id="logKwh" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 34.4" required>
+          </label>
+        </div>
+        <button class="go wide" type="submit">Add</button>
+      </form>
+      <div id="estOut" aria-live="polite"></div>
+      <div id="logList"></div>
+      <p class="hint small">Saved only in this browser on this phone. Nothing is sent anywhere. <button type="button" class="link" id="clearLog">Clear all</button></p>
+    </section>
   </main>
 
   <footer class="foot">
