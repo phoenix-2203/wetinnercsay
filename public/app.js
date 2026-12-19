@@ -57,11 +57,13 @@ function verdict(row, list) {
     const got = row.hours != null
       ? `delivered ${row.hours.toFixed(2)} hours a day`
       : `has no hours figure in the order, which records it as “${esc(row.hours_text.toLowerCase())}”`;
+    const down = /DOWNGRADE TO BAND ([A-E])/i.exec(row.remark);
     return {
       tone: 'bad',
-      badge: 'Order says: compensate customers',
+      badge: down ? `Order says: downgrade to Band ${down[1]} and compensate` : 'Order says: compensate customers',
       line: `Band ${band || 'A'} promises at least ${promised || 20} hours a day. `
-        + `This feeder ${got}. The order lists it under feeders whose customers are to be compensated.`,
+        + `This feeder ${got}. The order lists it under feeders whose customers are to be compensated`
+        + (down ? `, and moves it down to Band ${down[1]}.` : '.'),
       band: band || 'A', promised: promised || 20,
     };
   }

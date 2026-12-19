@@ -72,3 +72,12 @@ test('every "compensate" row has hours under 20 or the order\'s "affected by" no
     }
   }
 });
+
+test('a "downgrade and compensate" row is worded as both', () => {
+  const [, jed] = sets.find(([f]) => f === 'nerc/jed.json');
+  const row = jed.feeders.find((r) => /DOWNGRADE TO BAND B/.test(r.remark));
+  assert.ok(row, 'JED has the downgrade-and-compensate row');
+  const t = draftLetter({ lang: 'en', disco: 'JED', regulator: 'NERC', street: 'x', row, order: jed.orders[0] });
+  assert.match(t, /down to Band B/);
+  assert.match(t, /compensation/);
+});

@@ -9,7 +9,12 @@ export function draftLetter({ lang = 'en', disco, regulator, street, row, order,
   if (row && order) {
     const ref = `${order.order_no}, page ${row.page}, row ${row.sn}`;
     const who = order.order_no.includes(order.regulator) ? (pid ? 'The order' : 'Order') : `${order.regulator} order`;
-    if (row.status === 'compensate') {
+    const down = /DOWNGRADE TO BAND ([A-E])/i.exec(row.remark || '');
+    if (row.status === 'compensate' && down) {
+      facts.push(pid
+        ? `${who} ${ref} say feeder ${row.feeder} (${row.location}) go drop to Band ${down[1]} and customers suppose get compensation. E deliver ${row.hours_text} hours a day, but Band ${row.band || 'A'} suppose give at least 20.`
+        : `${who} ${ref} moves feeder ${row.feeder} (${row.location}) down to Band ${down[1]} and lists its customers for compensation. It delivered ${row.hours_text} hours a day against the Band ${row.band || 'A'} minimum of 20.`);
+    } else if (row.status === 'compensate') {
       facts.push(pid
         ? `${who} ${ref} list feeder ${row.feeder} (${row.location}) among feeders wey customers suppose get compensation. E deliver ${row.hours_text} hours a day, but Band ${row.band || 'A'} suppose give at least 20.`
         : `${who} ${ref} lists feeder ${row.feeder} (${row.location}) among the feeders whose customers are to be compensated. It delivered ${row.hours_text} hours a day against the Band ${row.band || 'A'} minimum of 20.`);
