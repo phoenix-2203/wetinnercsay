@@ -193,7 +193,11 @@ async function ask(e) {
   const res = search(data.feeders, q);
   const where = area.regulator === 'LASERC' ? 'Lagos' : `the ${area.disco} area`;
   let html = orderNotes(data);
-  if (res.total) {
+  if (res.total && res.dropped.length) {
+    const kept = res.query.filter((w) => !res.dropped.includes(w) && !/^(STREET|ROAD|AVENUE|CLOSE|CRESCENT|DRIVE|WAY|LANE)$/.test(w));
+    html += `<h2>No feeder in ${esc(where)} lists all of “${esc(q)}”</h2>
+      <p class="hint">These ${res.total > 1 ? `${res.total} feeders mention` : 'feeder mentions'} <b>${esc(kept.join(' ').toLowerCase())}</b> but not <b>${esc(res.dropped.join(' ').toLowerCase())}</b>. Check the street names on each card before relying on it.</p>`;
+  } else if (res.total) {
     html += `<h2>${res.total} feeder${res.total > 1 ? 's' : ''} in ${esc(where)} ${res.total > 1 ? 'mention' : 'mentions'} “${esc(q)}”</h2>
       <p class="hint">A street can be served by more than one feeder. Your DisCo can tell you which one is yours; it is also printed on some bills.</p>`;
     html += res.matches.map((r) => card(r, data)).join('');

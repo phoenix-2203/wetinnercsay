@@ -47,3 +47,14 @@ test('a lone "Road" or a number is too vague to match anything', () => {
     assert.equal(r.tooVague, true, q);
   }
 });
+
+test('real addresses: house numbers, plot numbers and city names do not block a match', () => {
+  const ibedc = load('nerc/ibedc.json').feeders;
+  assert.ok(search(lagos, '12 Allen Avenue').matches.some((r) => /ALLEN/.test(r.streets)));
+  assert.ok(search(aedc, 'Plot 12 1st Avenue Gwarinpa').matches.some((r) => r.feeder.includes('D2_M42_K6')));
+  assert.ok(search(lagos, 'osborne road, ikoyi').matches.some((r) => r.status === 'compensate'));
+  const b = search(ibedc, 'Bodija Ibadan');
+  assert.ok(b.matches.some((r) => /BODIJA/.test(r.feeder + r.streets + r.location)));
+  assert.deepEqual(b.dropped, ['IBADAN'], 'says which word it left out');
+  assert.ok(search(lagos, 'VI').total > 0, 'VI means Victoria Island');
+});

@@ -10,7 +10,7 @@
 |---|---|
 | **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/app?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
 | **Data** | 11 regulator orders, 2,832 feeder rows, 232 marked "compensate customers", each with a picture of its row |
-| **Check it** | `npm test` (18 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
+| **Check it** | `npm test` (19 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
 | **Built for** | Zura Hack Beta Edition, December 2026 · Social impact track |
 | **Builder** | ph0enix ([@phoenix-2203](https://github.com/phoenix-2203)) |
 
@@ -119,7 +119,7 @@ Needs Node 18+ and Python 3.10+. Viewing the site needs neither.
 ```bash
 git clone https://github.com/phoenix-2203/wetinnercsay && cd wetinnercsay
 npm start            # serves public/ at http://localhost:8000
-npm test             # 18 tests: search rules, unit maths, data integrity, letter
+npm test             # 19 tests: search rules, unit maths, data integrity, letter
 ```
 
 Rebuild the data from the regulators' files and re-check it:

@@ -112,8 +112,8 @@ for (const a of AREAS) {
     const areaRows = rows.filter((r) => ids.includes(r.order));
     for (const r of areaRows.filter((x) => x.status === 'compensate')) {
       const first = r.streets.split(/[,/]| AND /)[0].trim();
-      if (words(first).filter((w) => !/^(\d+|FIRST|SECOND|THIRD|ROAD|STREET|AVENUE)$/.test(w)).length === 0) continue;
       const res = search(areaRows, first, { limit: 500 });
+      if (res.tooVague) continue; // e.g. 'ALONG 2ND': nothing to search on
       if (!res.matches.includes(r)) misses.push(`${a.id}: "${first}" -> not ${r.feeder.slice(0, 30)}`);
       if (res.matches.some((m) => !ids.includes(m.order))) leaks.push(`${a.id}: ${first}`);
     }
