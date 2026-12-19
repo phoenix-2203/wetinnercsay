@@ -4,7 +4,7 @@ The look is a Lagos danfo poster: bus yellow and black, a green action block, an
 
 ## Mark
 
-A speech bubble with a bolt: "what does NERC **say**" about your **light**. Draw it one colour (black or cream) with the bolt in yellow.
+A heavy quotation mark with a bolt cut into it: what the regulator **says** about your **light**. Draw the quote mark in one colour (black or cream); the bolt is yellow, so on a yellow tile it reads as a cut-out.
 
 | File | Use |
 |---|---|
