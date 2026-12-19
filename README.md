@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Try it** | Live link added when the Vercel deploy is up · or run it locally in one command (see [Run it](#run-it)) |
+| **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
 | **Data** | 11 regulator orders, 2,798 feeder rows, 232 marked "compensate customers", each with a picture of its row |
 | **Check it** | `npm test` (13 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
 | **Built for** | Zura Hack Beta Edition, December 2026 · Social impact track |
