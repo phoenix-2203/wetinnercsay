@@ -34,7 +34,18 @@ def flag(area, msg):
     findings.append(f"[{area}] {msg}")
 
 
+HEADERS = [h for rule in json.loads((ROOT / "vercel.json").read_text()).get("headers", [])
+           if rule["source"] == "/(.*)" for h in rule["headers"]]
+
+
 class Clean(http.server.SimpleHTTPRequestHandler):
+    """Serves like Vercel: clean URLs and the same security headers (CSP included)."""
+
+    def end_headers(self):
+        for h in HEADERS:
+            self.send_header(h["key"], h["value"])
+        super().end_headers()
+
     def translate_path(self, path):
         p = super().translate_path(path)
         if not pathlib.Path(p).exists() and pathlib.Path(p + ".html").exists():

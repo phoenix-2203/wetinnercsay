@@ -103,22 +103,22 @@ for (const a of AREAS) {
 }
 
 // ---------- 3. search ----------
-// Recall: every compensate row must be found by its own first street, in its own area.
+// Recall: every row must be found by each of its first three streets, in its own area.
 {
   const misses = [];
   const leaks = [];
   for (const a of AREAS) {
     const ids = a.orders || orders.filter((o) => a.files.some((f) => f.endsWith(`${o.disco_short.toLowerCase()}.json`))).map((o) => o.id);
     const areaRows = rows.filter((r) => ids.includes(r.order));
-    for (const r of areaRows.filter((x) => x.status === 'compensate')) {
-      const first = r.streets.split(/[,/]| AND /)[0].trim();
+    // Every row, by each of its first three streets.
+    for (const r of areaRows) for (const first of r.streets.split(/[,/;]| AND /).map((x) => x.trim()).filter(Boolean).slice(0, 3)) {
       const res = search(areaRows, first, { limit: 500 });
       if (res.tooVague) continue; // e.g. 'ALONG 2ND': nothing to search on
       if (!res.matches.includes(r)) misses.push(`${a.id}: "${first}" -> not ${r.feeder.slice(0, 30)}`);
       if (res.matches.some((m) => !ids.includes(m.order))) leaks.push(`${a.id}: ${first}`);
     }
   }
-  if (misses.length) flag('search', `${misses.length} compensate rows not found by their own first street`, sample(misses, 5));
+  if (misses.length) flag('search', `${misses.length} rows not found by one of their own streets`, sample(misses, 5));
   if (leaks.length) flag('search', `${leaks.length} searches returned rows from another area`, sample(leaks));
 }
 // Robustness on odd input.
