@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/app?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
-| **Data** | 11 regulator orders, 2,798 feeder rows, 232 marked "compensate customers", each with a picture of its row |
-| **Check it** | `npm test` (13 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
+| **Data** | 11 regulator orders, 2,832 feeder rows, 232 marked "compensate customers", each with a picture of its row |
+| **Check it** | `npm test` (17 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
 | **Built for** | Zura Hack Beta Edition, December 2026 · Social impact track |
 | **Builder** | ph0enix ([@phoenix-2203](https://github.com/phoenix-2203)) |
 
@@ -67,12 +67,12 @@ The look (Lagos danfo yellow and black, Anton, Bricolage Grotesque, Geist Mono),
 | Lagos, Eko area | LASERC | LASERC/MKTR/018/2026 (Nov 2026) | 430 | 70 |
 | FCT, Kogi, Nasarawa, Niger (AEDC) | NERC | ORDER/NERC/2026/122 (Dec 2026) | 384 | 25 |
 | Oyo, Ogun, Osun, Kwara (IBEDC) | NERC | ORDER/NERC/2026/126 | 402 | 33 |
-| Edo, Delta, Ondo, Ekiti (BEDC) | NERC | December 2026 order | 256 | 28 |
+| Edo, Delta, Ondo, Ekiti (BEDC) | NERC | December 2026 order | 265 | 28 |
 | Kano, Jigawa, Katsina (KEDCO) | NERC | ORDER/NERC/2026/130 | 211 | 15 |
-| Rivers, Bayelsa, Cross River, Akwa Ibom (PHED) | NERC | ORDER/NERC/2026/131 | 225 | 8 |
-| Plateau, Bauchi, Benue, Gombe (JED) | NERC | ORDER/NERC/2026/128 | 180 | 9 |
+| Rivers, Bayelsa, Cross River, Akwa Ibom (PHED) | NERC | ORDER/NERC/2026/131 | 239 | 8 |
+| Plateau, Bauchi, Benue, Gombe (JED) | NERC | ORDER/NERC/2026/128 | 189 | 9 |
 | Adamawa, Taraba, Borno, Yobe (YEDC) | NERC | ORDER/NERC/2026/132 | 136 | 1 |
-| Kaduna, Kebbi, Sokoto, Zamfara (KAEDC) | NERC | ORDER/NERC/2026/129 | 190 | 0 |
+| Kaduna, Kebbi, Sokoto, Zamfara (KAEDC) | NERC | ORDER/NERC/2026/129 | 192 | 0 |
 | Enugu, Anambra, Abia, Imo, Ebonyi (EEDC) | NERC | ORDER/NERC/2026/124 | 0, see below | 0 |
 
 Every order is listed with its URL and SHA-256 in [`scripts/sources.json`](scripts/sources.json).
@@ -117,7 +117,7 @@ Needs Node 18+ and Python 3.10+. Viewing the site needs neither.
 ```bash
 git clone https://github.com/phoenix-2203/wetinnercsay && cd wetinnercsay
 npm start            # serves public/ at http://localhost:8000
-npm test             # 13 tests: search rules, unit maths, data integrity, letter
+npm test             # 17 tests: search rules, unit maths, data integrity, letter
 ```
 
 Rebuild the data from the regulators' files and re-check it:

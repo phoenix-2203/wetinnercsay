@@ -69,7 +69,7 @@
     <div class="hero-right">
       <p class="kicker">In this month's orders</p>
       <p class="huge">232</p>
-      <p class="lede">feeders the regulators say should <b>compensate customers</b>, out of 2,798 feeders in 11 orders across Lagos and 9 DisCos.</p>
+      <p class="lede">feeders the regulators say should <b>compensate customers</b>, out of 2,832 feeders in 11 orders across Lagos and 9 DisCos.</p>
       <a class="sample" href="app?area=lagos-eko&amp;q=Osborne%20Road">
         <span class="stamp">Compensate customers</span>
         <span class="sample-name">Alagbon Local T1 · Osborne</span>
@@ -116,7 +116,7 @@
       <ol class="steps">
         <li><div><b>We download the orders.</b> 11 supplementary orders from nerc.gov.ng and LASERC, each pinned by its SHA-256 so nobody can swap them.</div></li>
         <li><div><b>We read every table.</b> LASERC's PDFs have text. NERC's are scans, so OpenCV finds each table's lines and OCR reads it one column at a time.</div></li>
-        <li><div><b>We cut a picture of every row.</b> 2,798 of them, straight from the page, so the answer always comes with its proof.</div></li>
+        <li><div><b>We cut a picture of every row.</b> 2,832 of them, straight from the page, so the answer always comes with its proof.</div></li>
         <li><div><b>You search by street, in your own area.</b> Whole words only, your DisCo's order only. "Wuse" never matches "Wusu".</div></li>
       </ol>
     </section>
@@ -148,13 +148,13 @@
             <tr><td>Lagos, Eko area</td><td>LASERC/MKTR/018/2026 · Nov</td><td>430</td><td>70</td></tr>
             <tr><td>Lagos, Ikeja Electric area</td><td>LASERC/MKTR/016 · Oct</td><td>384</td><td>43</td></tr>
             <tr><td>Oyo, Ogun, Osun, Kwara · IBEDC</td><td>ORDER/NERC/2026/126 · Dec</td><td>402</td><td>33</td></tr>
-            <tr><td>Edo, Delta, Ondo, Ekiti · BEDC</td><td>December 2026</td><td>256</td><td>28</td></tr>
+            <tr><td>Edo, Delta, Ondo, Ekiti · BEDC</td><td>December 2026</td><td>265</td><td>28</td></tr>
             <tr><td>FCT, Kogi, Nasarawa, Niger · AEDC</td><td>ORDER/NERC/2026/122 · Dec</td><td>384</td><td>25</td></tr>
             <tr><td>Kano, Jigawa, Katsina · KEDCO</td><td>ORDER/NERC/2026/130 · Dec</td><td>211</td><td>15</td></tr>
-            <tr><td>Plateau, Bauchi, Benue, Gombe · JED</td><td>ORDER/NERC/2026/128 · Dec</td><td>180</td><td>9</td></tr>
-            <tr><td>Rivers, Bayelsa, Cross River, Akwa Ibom · PHED</td><td>ORDER/NERC/2026/131 · Dec</td><td>225</td><td>8</td></tr>
+            <tr><td>Plateau, Bauchi, Benue, Gombe · JED</td><td>ORDER/NERC/2026/128 · Dec</td><td>189</td><td>9</td></tr>
+            <tr><td>Rivers, Bayelsa, Cross River, Akwa Ibom · PHED</td><td>ORDER/NERC/2026/131 · Dec</td><td>239</td><td>8</td></tr>
             <tr><td>Adamawa, Taraba, Borno, Yobe · YEDC</td><td>ORDER/NERC/2026/132 · Dec</td><td>136</td><td>1</td></tr>
-            <tr><td>Kaduna, Kebbi, Sokoto, Zamfara · KAEDC</td><td>ORDER/NERC/2026/129 · Dec</td><td>190</td><td>0</td></tr>
+            <tr><td>Kaduna, Kebbi, Sokoto, Zamfara · KAEDC</td><td>ORDER/NERC/2026/129 · Dec</td><td>192</td><td>0</td></tr>
             <tr><td>Enugu, Anambra, Abia, Imo, Ebonyi · EEDC</td><td>ORDER/NERC/2026/124 · Dec</td><td>0*</td><td>0*</td></tr>
           </tbody>
         </table>
@@ -197,9 +197,9 @@
       <p class="num">08 · Proof</p>
       <h2>Check us, not just the DisCo.</h2>
       <div class="proof">
-        <div><b>13</b><span>tests pass: <code>npm test</code></span></div>
+        <div><b>17</b><span>tests pass: <code>npm test</code></span></div>
         <div><b>11</b><span>orders re-downloaded and hash-checked: <code>npm run verify</code></span></div>
-        <div><b>2,798</b><span>row pictures, each linked to its page in the regulator's PDF</span></div>
+        <div><b>2,832</b><span>row pictures, each linked to its page in the regulator's PDF</span></div>
         <div><b>0</b><span>AI-written facts: answers come from the rows and your numbers only</span></div>
       </div>
       <p><a class="btn" href="https://github.com/phoenix-2203/wetinnercsay">Read the code</a> <a class="btn ghost" href="https://github.com/phoenix-2203/wetinnercsay/blob/main/CLAIMS.md">Every claim, with its check</a></p>

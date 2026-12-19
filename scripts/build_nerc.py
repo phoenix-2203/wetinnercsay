@@ -45,7 +45,9 @@ COLUMNS = [
 
 
 def clean(s):
-    return re.sub(r"\s+", " ", s or "").strip(" |_.,;:")
+    s = re.sub(r"(?<=[A-Za-z])\](?=[A-Za-z])", "J", s or "")  # OCR reads J as ]
+    s = re.sub(r"[\[\]{}|]", " ", s)
+    return re.sub(r"\s+", " ", s).strip(" |_.,;:")
 
 
 def header_key(text):
@@ -160,8 +162,12 @@ def read_page(pdf_path, pno, carry=None):
         rows = []
         for r in range(first, len(ys) - 1):
             rec = {k: text.get((r, c), "") for c, k in keys.items()}
-            sn = re.sub(r"\D", "", rec.get("sn", "").replace("l", "1").replace("I", "1"))
-            if not rec.get("feeder") or len(rec["feeder"]) < 4:
+            raw = rec.get("sn", "")
+            for a, b in (("l", "1"), ("I", "1"), ("|", "1"), (")", "1"), ("]", "1"), ("O", "0"), ("o", "0"), ("S", "5")):
+                raw = raw.replace(a, b)
+            sn = re.sub(r"\D", "", raw)
+            # Some feeders have short names ("GSM"), so only drop rows with no name at all.
+            if len(re.sub(r"[^A-Za-z0-9]", "", rec.get("feeder", ""))) < 2:
                 continue
             rec["sn"] = sn
             rec["_y"] = (ys[r], ys[r + 1])
@@ -181,6 +187,15 @@ def read_page(pdf_path, pno, carry=None):
             prev, nxt = int(rows[i - 1]["sn"]), int(rows[i + 1]["sn"])
             if nxt == prev + 2 and int(rows[i]["sn"]) != prev + 1:
                 rows[i]["sn"] = str(prev + 1)
+        # First and last rows only have one neighbour: trust it when the two
+        # next rows agree with each other (n, n+1) and this row breaks the run.
+        if len(rows) >= 3:
+            a, b = int(rows[1]["sn"]), int(rows[2]["sn"])
+            if b == a + 1 and int(rows[0]["sn"]) != a - 1 and a > 1:
+                rows[0]["sn"] = str(a - 1)
+            y, z = int(rows[-3]["sn"]), int(rows[-2]["sn"])
+            if z == y + 1 and int(rows[-1]["sn"]) != z + 1:
+                rows[-1]["sn"] = str(z + 1)
         out.append({"page": pno + 1, "keys": sorted(set(keys.values())), "measured": measured,
                     "header_y": header_y, "x": (xs[0], xs[-1]), "rows": rows, "_carry": carry})
     return out, carry
@@ -275,6 +290,7 @@ def build_order(src):
                     "hours_text": clean(rec.get("hours", "")),
                     "hours": to_hours(rec.get("hours")),
                     "min_hours": to_hours(rec.get("min_hours")),
+                    "min_from_band": False,
                     "remark": clean(rec.get("remark", "")),
                     "status": status,
                     "page": page["page"],
@@ -288,8 +304,19 @@ def build_order(src):
     return order, feeders
 
 
+def finish(rows):
+    """Fill a list row's minimum hours from its band when OCR could not read
+    the digit (Band E's lone "4" is often missed). Marked min_from_band."""
+    for r in rows:
+        if r["section"] == "list" and r["min_hours"] is None and r["band"] in BAND_BY_HOURS.values():
+            r["min_hours"] = {v: k for k, v in BAND_BY_HOURS.items()}[r["band"]]
+            r["min_from_band"] = True
+    return rows
+
+
 def run(src):
     order, rows = build_order(src)
+    rows = finish(rows)
     if src.get("known_issue"):
         # The order's tables are not this DisCo's; keep the order, drop its rows.
         order["known_issue"] = src["known_issue"]

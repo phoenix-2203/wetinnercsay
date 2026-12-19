@@ -51,3 +51,24 @@ test('the letter only states facts it was given', () => {
     assert.ok(!/₦/.test(t), 'no money figures unless the user gave them');
   }
 });
+
+test('every service-level row has a band and a minimum; short feeder names are kept', () => {
+  const H = { A: 20, B: 16, C: 12, D: 8, E: 4 };
+  for (const [f, d] of sets) {
+    for (const r of d.feeders.filter((x) => x.section === 'list')) {
+      assert.ok(/^[A-E]$/.test(r.band), `${f}: ${r.id} band "${r.band}"`);
+      assert.ok(r.min_hours != null, `${f}: ${r.id} has no minimum`);
+      if (r.min_from_band) assert.equal(r.min_hours, H[r.band]);
+    }
+  }
+  const [, bedc] = sets.find(([f]) => f === 'nerc/bedc.json');
+  assert.ok(bedc.feeders.some((r) => r.feeder === 'GSM'), 'BEDC feeder "GSM" kept');
+});
+
+test('every "compensate" row has hours under 20 or the order\'s "affected by" note', () => {
+  for (const [f, d] of sets) {
+    for (const r of d.feeders.filter((x) => x.status === 'compensate')) {
+      assert.ok(r.hours != null ? r.hours < 20 : /AFFECTED BY/i.test(r.hours_text), `${f}: ${r.id}`);
+    }
+  }
+});
