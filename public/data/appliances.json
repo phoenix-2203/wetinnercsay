@@ -1,0 +1,41 @@
+{
+  "_about": "Starting values for the appliance estimate on /meter. Watts are what the appliance draws while it runs; the label on your appliance is always better. Fridges and freezers switch on and off by themselves, so they use their average draw over a whole day instead.",
+  "sources": {
+    "ecn": {
+      "title": "A Survey of Households Electricity Consumption of End-Use Appliances in Nigeria (Uyigue, Yapp, Lebof, Odele; Energy Commission of Nigeria), Journal of Energy Policy, Research and Development 1(2), June 2015",
+      "url": "https://jeprd.energy.gov.ng/jeprd/index.php/journal/article/download/2/1/1",
+      "note": "Measured in homes in Abuja. Average yearly use: fridge 420 kWh, fridge-freezer 698 kWh, deep freezer 756 kWh. Divided by 8,760 hours to get the average draw."
+    },
+    "psu": {
+      "title": "Common Appliance Power Ratings, EGEE 102, Penn State",
+      "url": "https://courses.ems.psu.edu/egee102/book/export/html/2387",
+      "note": "Typical nameplate watts. Where it gives a range, the low end is used."
+    },
+    "label": {
+      "title": "No dependable typical value: read the label",
+      "url": "",
+      "note": "Air conditioners and pumps vary too much by size. Type the watts printed on the label or in the manual."
+    }
+  },
+  "appliances": [
+    { "id": "fridge", "name": "Fridge (fridge only)", "watts": 48, "hours": 24, "source": "ecn", "cycles": true },
+    { "id": "fridge-freezer", "name": "Fridge with freezer", "watts": 80, "hours": 24, "source": "ecn", "cycles": true },
+    { "id": "freezer", "name": "Deep freezer", "watts": 86, "hours": 24, "source": "ecn", "cycles": true },
+    { "id": "ceiling-fan", "name": "Ceiling fan", "watts": 65, "hours": 8, "source": "psu" },
+    { "id": "standing-fan", "name": "Standing or table fan", "watts": 55, "hours": 8, "source": "psu", "note": "Penn State lists window fans, 55 to 250 W; a standing fan is similar." },
+    { "id": "tv", "name": "Flat-screen TV", "watts": 120, "hours": 5, "source": "psu" },
+    { "id": "laptop", "name": "Laptop", "watts": 50, "hours": 6, "source": "psu" },
+    { "id": "microwave", "name": "Microwave", "watts": 750, "hours": 0.25, "source": "psu" },
+    { "id": "washer", "name": "Washing machine", "watts": 350, "hours": 0.5, "source": "psu" },
+    { "id": "toaster", "name": "Toaster", "watts": 800, "hours": 0.1, "source": "psu" },
+    { "id": "heater", "name": "Water heater", "watts": 4500, "hours": 0.5, "source": "psu" },
+    { "id": "ac", "name": "Air conditioner", "watts": null, "hours": 6, "source": "label" },
+    { "id": "pump", "name": "Water pump", "watts": null, "hours": 1, "source": "label" },
+    { "id": "other", "name": "Something else", "watts": null, "hours": 1, "source": "label" }
+  ],
+  "start": [
+    { "id": "fridge-freezer", "count": 1 },
+    { "id": "ceiling-fan", "count": 2 },
+    { "id": "tv", "count": 1 }
+  ]
+}

@@ -48,6 +48,9 @@ A Lagos search downloads about 260 KB in total, gzipped: the page (about 20 KB),
 **14a. Can the app see my meter balance?**
 No. Most prepaid meters keep the balance inside the meter, and a token only works one way, so no outside app can read it unless the meter is a smart meter that reports back. The meter page helps in two ways. It gives you your meter's balance code, taken only from codes a DisCo publishes (so far, Eko's list for the meters it installs). And it estimates how long your units will last from readings you type in, saved only in your browser.
 
+**14b. Is the appliance estimate a guess?**
+It is a starting estimate, and it says so. You list what you run: how many, hours a day, and watts. Fridges and freezers start from the yearly use the Energy Commission of Nigeria measured in Abuja homes, spread over the day, because they switch on and off by themselves. Other appliances start from Penn State's typical wattages, at the low end of each range. Air conditioners and pumps have no default, because sizes vary too much: you type the watts from the label, and until you do the page says they are not counted. Hours are only a first guess, and every number can be changed. Once you log two meter readings, the page puts the list next to what your meter really used and says whether the list is too high or too low.
+
 ## Is it safe?
 
 **14. What happens to what I type?**

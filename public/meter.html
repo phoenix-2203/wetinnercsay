@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your meter: balance code and how long your units will last · WetinNERCSay</title>
-  <meta name="description" content="Find your prepaid meter's balance-check code from your meter number, and estimate how many days your units will last. Everything stays on your phone.">
+  <meta name="description" content="Find your prepaid meter's balance-check code from your meter number, estimate what your home uses from its appliances, and how many days your units will last. Everything stays on your phone.">
   <meta name="theme-color" content="#FFC400">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -50,9 +50,40 @@
       <div id="codeOut" aria-live="polite"></div>
     </section>
 
+    <section class="panel" id="home">
+      <h2>2 · What does my home use?</h2>
+      <p class="hint">No readings yet? List what you run. <b>Hours</b> means hours it actually runs with light, not hours it is plugged in. Change any number to match your home; the watts on the appliance's own label are best.</p>
+      <div id="rows"></div>
+      <div class="addrow">
+        <label class="field">
+          <span>Add an appliance</span>
+          <select id="addPick"></select>
+        </label>
+        <button class="go" id="addBtn" type="button">Add</button>
+      </div>
+      <div class="grid3 price">
+        <label class="field">
+          <span>Your area</span>
+          <select id="homeArea"></select>
+        </label>
+        <label class="field">
+          <span>Your band</span>
+          <select id="homeBand">
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Units on your meter now (kWh)</span>
+          <input id="homeUnits" type="number" inputmode="decimal" min="0" step="any" placeholder="optional">
+        </label>
+      </div>
+      <div id="homeOut" aria-live="polite"></div>
+      <p class="src" id="homeSrc"></p>
+    </section>
+
     <section class="panel" id="estimate">
-      <h2>2 · How long will my units last?</h2>
-      <p class="hint">Add what your meter shows now and then, and each token you load. After two readings, it works out how much you use a day and about how many days you have left.</p>
+      <h2>3 · Check it with your meter</h2>
+      <p class="hint">Add what your meter shows now and then, and each token you load. After two readings, it works out how much you really use a day and about how many days you have left.</p>
       <form id="logForm" autocomplete="off">
         <div class="grid3 log">
           <label class="field">

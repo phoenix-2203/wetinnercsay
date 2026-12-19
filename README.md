@@ -10,7 +10,7 @@
 |---|---|
 | **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/app?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
 | **Data** | 11 regulator orders, 2,832 feeder rows, 232 marked "compensate customers", each with a picture of its row |
-| **Check it** | `npm test` (22 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
+| **Check it** | `npm test` (25 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
 | **Built for** | Zura Hack Beta Edition, December 2026 · Social impact track |
 | **Builder** | ph0enix ([@phoenix-2203](https://github.com/phoenix-2203)) |
 
@@ -51,9 +51,10 @@ What you get back, always in this order:
 
 If the orders don't name your street, you still get 2 to 4, plus "did you mean" suggestions. There is never an empty page.
 
-**Your meter** ([`/meter`](https://wetinnercsay.vercel.app/meter)). Most prepaid meters keep the balance inside the meter, so no app can read it. The meter page does two things:
+**Your meter** ([`/meter`](https://wetinnercsay.vercel.app/meter)). Most prepaid meters keep the balance inside the meter, so no app can read it. The meter page does three things:
 - **Balance code:** type your meter number and get its balance-check code, its keypad pairing steps and its preloaded units. These are copied word for word from the codes Eko DisCo publishes for the meters it installs, with the source shown. Meters it doesn't recognise get honest advice instead of a guess.
-- **How long will my units last:** log a few meter readings and the tokens you load. It works out your daily use, an estimate of what's left and roughly when you'll run out. Your entries are saved only in your browser.
+- **What does my home use:** list your appliances (how many, hours a day, watts) and get kWh a day, the monthly cost at your DisCo's band tariff, and how many days the units on your meter would last. Fridges and freezers start from the yearly use the Energy Commission of Nigeria measured in Abuja homes (fridge 420 kWh, fridge-freezer 698 kWh, deep freezer 756 kWh); other appliances start from Penn State's typical wattages, low end of each range. Air conditioners and pumps have no default: you type the watts from the label. Once you log two meter readings, it compares the list with what your meter really used and says which way it is off.
+- **Check it with your meter:** log a few meter readings and the tokens you load. It works out your daily use, an estimate of what's left and roughly when you'll run out. Your entries are saved only in your browser.
 
 On a phone:
 
@@ -123,7 +124,7 @@ Needs Node 18+ and Python 3.10+. Viewing the site needs neither.
 ```bash
 git clone https://github.com/phoenix-2203/wetinnercsay && cd wetinnercsay
 npm start            # serves public/ at http://localhost:8000
-npm test             # 22 tests: search rules, unit maths, data integrity, letter
+npm test             # 25 tests: search rules, unit maths, data integrity, meter, appliances
 ```
 
 Rebuild the data from the regulators' files and re-check it:

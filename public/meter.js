@@ -1,4 +1,7 @@
 import { findMeter, estimate } from './lib/balance.js';
+import { rowKwh, homeEstimate, monthlyCost, daysFrom, gap } from './lib/appliances.js';
+import { AREAS } from './lib/areas.js';
+import { naira } from './lib/money.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -84,6 +87,7 @@ $('#logForm').addEventListener('submit', (e) => {
   save([...load(), { type: $('#logType').value, date, kwh }]);
   $('#logKwh').value = '';
   render();
+  renderHome();
 });
 $('#logList').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-del]');
@@ -92,9 +96,108 @@ $('#logList').addEventListener('click', (e) => {
   list.splice(Number(b.dataset.del), 1);
   save(list);
   render();
+  renderHome();
 });
-$('#clearLog').addEventListener('click', () => { save([]); render(); });
+$('#clearLog').addEventListener('click', () => { save([]); render(); renderHome(); });
 
 const params = new URLSearchParams(location.search);
 if (params.get('meter')) { $('#meterNo').value = params.get('meter'); $('#codeForm').requestSubmit(); }
 render();
+
+// ---------- 2. what the home uses ----------
+const HKEY = 'wetinnercsay-home';
+let hmem = null;
+let apps = null;
+let tariffs = null;
+const hload = () => { try { return JSON.parse(localStorage.getItem(HKEY) || 'null') || hmem; } catch { return hmem; } };
+const hsave = (st) => { hmem = st; try { localStorage.setItem(HKEY, JSON.stringify(st)); } catch { /* private mode */ } };
+const tariffKey = (a) => (a.regulator === 'LASERC' ? a.id : a.disco);
+const areaList = AREAS.filter((a) => a.disco);
+const preset = (id) => apps.appliances.find((a) => a.id === id);
+const fresh = (id, count = 1) => { const a = preset(id); return { id, name: a.name, count, hours: a.hours, watts: a.watts }; };
+const val = (v) => (v === '' || v === null || v === undefined ? null : Number(v));
+
+function state() {
+  return hload() || { rows: apps.start.map((r) => fresh(r.id, r.count)), area: 'aedc', band: 'A', units: '' };
+}
+
+function drawRows(st) {
+  $('#rows').innerHTML = `<div class="apps">${st.rows.map((r, i) => {
+    const k = rowKwh({ watts: val(r.watts), hours: val(r.hours), count: val(r.count) });
+    return `<div class="app${k === null ? ' need' : ''}" data-i="${i}">
+      <label class="field"><span>Appliance</span><input data-k="name" type="text" value="${esc(r.name)}" aria-label="Appliance name"></label>
+      <label class="field"><span>How many</span><input data-k="count" type="number" inputmode="numeric" min="0" step="1" value="${esc(r.count)}"></label>
+      <label class="field"><span>Hours a day</span><input data-k="hours" type="number" inputmode="decimal" min="0" max="24" step="any" value="${esc(r.hours)}"></label>
+      <label class="field w"><span>Watts</span><input data-k="watts" type="number" inputmode="numeric" min="0" step="any" value="${esc(r.watts ?? '')}" placeholder="see label"></label>
+      <div class="out" aria-live="off"><small>kWh a day</small>${k === null ? '—' : num(k, 2)}</div>
+      <button type="button" class="x" data-del="${i}" aria-label="Remove ${esc(r.name)}">×</button>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderHome(redraw = false) {
+  if (!apps) return;
+  const st = state();
+  if (redraw) drawRows(st);
+  const rows = st.rows.map((r) => ({ watts: val(r.watts), hours: val(r.hours), count: val(r.count) }));
+  const h = homeEstimate(rows);
+  document.querySelectorAll('#rows .app').forEach((el, i) => {
+    const k = rowKwh(rows[i] || {});
+    el.classList.toggle('need', k === null);
+    el.querySelector('.out').innerHTML = `<small>kWh a day</small>${k === null ? '—' : num(k, 2)}`;
+  });
+  const area = areaList.find((a) => a.id === st.area) || areaList[0];
+  const tariff = tariffs?.[tariffKey(area)]?.[st.band];
+  const cost = monthlyCost(h.perDay, tariff);
+  const units = val(st.units);
+  const days = daysFrom(units, h.perDay);
+  const meter = estimate(load(), todayISO());
+  const g = meter.ok ? gap(h.perDay, meter.perDay) : null;
+  const missing = h.missing.map((i) => st.rows[i]?.name).filter(Boolean);
+  $('#homeOut').innerHTML = `
+    <div class="result">
+      <div><b>${num(h.perDay)}</b><span>kWh a day, about ${num(h.perMonth, 0)} kWh a month</span></div>
+      <div><b>${cost === null ? '—' : naira(cost).replace(/\.\d\d$/, '')}</b><span>a month at Band ${esc(st.band)} (${tariff ? `₦${num(tariff, 2)}/kWh + 7.5% VAT` : 'tariff not found'})</span></div>
+      <div><b>${days === null ? '—' : num(days, 0)}</b><span>${days === null ? 'days: type the units on your meter now' : `days your ${num(units)} kWh would last`}</span></div>
+    </div>
+    ${missing.length ? `<div class="note warn">Not counted yet, because the watts are missing: ${esc(missing.join(', '))}. Type the watts printed on the label.</div>` : ''}
+    ${g === null ? '<p class="hint">This is a guide from typical values. Once you add two meter readings below, we compare it with what your meter really shows.</p>'
+      : `<div class="note info"><b>Your meter readings say ${num(meter.perDay)} kWh a day; this list says ${num(h.perDay)}.</b> ${Math.abs(g) < 0.15 ? 'They agree closely, so the list is a fair picture of your home.'
+        : g < 0 ? `The list is ${num(Math.abs(g) * 100, 0)}% lower. Something on it runs longer than you think, or something is missing, like an iron, a kettle, a pump or chargers.`
+        : `The list is ${num(g * 100, 0)}% higher. Some things run fewer hours than listed, often because light is off part of the day.`}</div>`}`;
+  $('#homeSrc').innerHTML = `Starting values: fridges and freezers from ${esc(apps.sources.ecn.title)} (<a href="${esc(apps.sources.ecn.url)}" target="_blank" rel="noopener">PDF</a>), their measured yearly use spread over the day; other watts from ${esc(apps.sources.psu.title)} (<a href="${esc(apps.sources.psu.url)}" target="_blank" rel="noopener">page</a>), low end of each range. Hours are only a starting guess.`;
+}
+
+function updateHome(fn, redraw = false) {
+  const st = state();
+  fn(st);
+  hsave(st);
+  renderHome(redraw);
+}
+
+Promise.all([fetch('data/appliances.json').then((r) => r.json()), fetch('data/tariffs.json').then((r) => r.json())]).then(([a, t]) => {
+  apps = a;
+  tariffs = t;
+  $('#addPick').innerHTML = apps.appliances.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+  $('#homeArea').innerHTML = areaList.map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('');
+  const st = state();
+  $('#homeArea').value = st.area;
+  $('#homeBand').value = st.band;
+  $('#homeUnits').value = st.units ?? '';
+  renderHome(true);
+});
+$('#rows').addEventListener('input', (e) => {
+  const inp = e.target.closest('input[data-k]');
+  const row = e.target.closest('.app');
+  if (!inp || !row) return;
+  updateHome((st) => { st.rows[Number(row.dataset.i)][inp.dataset.k] = inp.dataset.k === 'name' ? inp.value : inp.value; });
+});
+$('#rows').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-del]');
+  if (!b) return;
+  updateHome((st) => { st.rows.splice(Number(b.dataset.del), 1); }, true);
+});
+$('#addBtn').addEventListener('click', () => updateHome((st) => { st.rows.push(fresh($('#addPick').value)); }, true));
+$('#homeArea').addEventListener('change', (e) => updateHome((st) => { st.area = e.target.value; }));
+$('#homeBand').addEventListener('change', (e) => updateHome((st) => { st.band = e.target.value; }));
+$('#homeUnits').addEventListener('input', (e) => updateHome((st) => { st.units = e.target.value; }));
