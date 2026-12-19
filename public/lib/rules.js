@@ -12,8 +12,8 @@ export const RULES = [
   {
     id: 'map-refund',
     title: 'Meter (MAP) refunds come as tokens by the 4th',
-    text: 'If you paid for your own meter under the Meter Asset Provider scheme, your DisCo must refund you in energy tokens no later than the 4th day of every month. It may not set the refund off against old debts.',
-    source: 'NERC Order NERC/2026/025 on MAP refunds',
+    text: 'If you paid for your own meter under the Meter Asset Provider scheme, your DisCo must send your monthly refund as an energy token no later than the 4th day of every month, and may not use it to settle old debts. Each DisCo must also run an email address for customers who have not received their refund.',
+    source: 'NERC Order NERC/2026/025, signed 27 February 2026, in force from 1 March 2026',
   },
   {
     id: 'debt',
@@ -24,8 +24,9 @@ export const RULES = [
   {
     id: 'route',
     title: 'Where to complain, and how long they have',
-    text: 'Complain to your DisCo first and keep the ticket number. It has 15 working days to resolve it. If it does not, or you are not satisfied, take it to the regulator’s Forum Office for your area.',
-    lagos: 'In Lagos, the regulator is the Lagos State Electricity Regulatory Commission (LASERC); escalate unresolved complaints to LASERC.',
-    source: 'NERC Customer Complaints Handling: Standards and Procedures; NERC Forum Office process',
+    text: 'Complain to your DisCo’s Customer Complaints Unit first, in writing, and keep the reference number. It has 15 working days to resolve it (one billing cycle for meter accuracy or bill reconciliation), and may ask, in writing and with reasons, for at most 15 more. If it fails, or you are not satisfied, take it to the regulator.',
+    nerc: 'Outside Lagos, that is your nearest NERC Forum Office, which must acknowledge an appeal within 3 working days. If you disagree with the Forum’s decision, you can ask NERC to review it within 10 working days.',
+    lagos: 'In Lagos, the regulator is the Lagos State Electricity Regulatory Commission (LASERC), which set up Electricity Complaints Resolution Panels in October 2026 for complaints a DisCo has not resolved.',
+    source: 'NERC Customer Complaints Handling Standards and Procedures; nerc.gov.ng/faq/complaints-and-redress-procedure; LASERC announcement, October 2026',
   },
 ];

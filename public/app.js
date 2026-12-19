@@ -174,6 +174,7 @@ function rulesSection(area) {
     <h2>Rules that apply wherever you live</h2>
     ${RULES.map((r) => `<div class="rule"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>
       ${r.lagos && area.regulator === 'LASERC' ? `<p><b>${esc(r.lagos)}</b></p>` : ''}
+      ${r.nerc && area.regulator === 'NERC' ? `<p><b>${esc(r.nerc)}</b></p>` : ''}
       <p class="src">Source: ${esc(r.source)}</p></div>`).join('')}
   </section>`;
 }

@@ -42,7 +42,7 @@ export function draftLetter({ lang = 'en', disco, regulator, street, row, order,
     asks.push(pid ? 'Make una confirm which feeder and band dey serve my address, and wetin una dey do to meet am.'
       : 'Please confirm which feeder and band serve my address, and what you are doing to meet that band’s minimum hours.');
   }
-  const escalate = regulator === 'LASERC' ? 'LASERC' : 'the NERC Forum Office';
+  const escalate = regulator === 'LASERC' ? 'LASERC (the Lagos State Electricity Regulatory Commission)' : 'the NERC Forum Office';
   if (pid) {
     return `To: ${disco} Customer Care
 Subject: Complaint about my light supply, ${street}
