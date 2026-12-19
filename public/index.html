@@ -3,62 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WetinNERCSay: what the regulator's own orders say about your light</title>
-  <meta name="description" content="Type your street and see what NERC's and LASERC's own orders say about your electricity feeder, your band and what your money should buy, with the row from the order.">
-  <meta name="theme-color" content="#0f3b2c">
+  <title>WetinNERCSay: light no dey? See what the regulator's own order says</title>
+  <meta name="description" content="Type your street. See what NERC's and LASERC's own monthly orders say about your electricity feeder: band, hours promised and delivered, and whether customers should be compensated, with the row from the order.">
+  <meta name="theme-color" content="#FFC400">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="./">
-      <img src="favicon.svg" alt="" width="28" height="28">
-      <span>Wetin<b>NERC</b>Say</span>
-    </a>
-    <p class="tag">What the regulator's own orders say about your light.</p>
+  <div class="stripe"></div>
+  <header class="bar">
+    <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6h44a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H30L14 62V50h-4a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="currentColor"/><path d="M38 10 20 33h11l-5 15 19-23H34z" fill="#FFC400"/></svg>WETIN NERC SAY</a>
+    <nav class="nav">
+      <a class="hide-sm" hidden href="#how">How it works</a>
+      <a class="hide-sm" hidden href="#coverage">Coverage</a>
+      <a class="hide-sm" hidden href="#faq">FAQ</a>
+      <a href="app">Open the app</a>
+      <button id="theme" class="theme" type="button" aria-label="Switch light or dark">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z" fill="currentColor"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <main>
-    <form id="ask" class="ask" autocomplete="off">
-      <label class="field">
-        <span>Your city or DisCo area</span>
-        <select id="area" required>
-          <option value="">Choose…</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>Your street or area</span>
-        <input id="street" type="text" placeholder="e.g. Osborne Road" required>
-      </label>
-      <details class="more">
-        <summary>Add what you paid (optional)</summary>
-        <div class="grid3">
-          <label class="field">
-            <span>Your band</span>
-            <select id="band">
-              <option value="">Not sure</option>
-              <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Amount paid (₦)</span>
-            <input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="10000">
-          </label>
-          <label class="field">
-            <span>Units received (kWh)</span>
-            <input id="units" type="number" inputmode="decimal" min="0" step="any" placeholder="44.4">
-          </label>
-        </div>
-      </details>
-      <button type="submit">Wetin NERC say?</button>
-    </form>
+  <section class="hero">
+    <div class="hero-left">
+      <h1><span>Light no dey?</span> <span class="hl">Wetin NERC</span> <span>say?</span></h1>
+      <p class="sub">Type your street. See what the regulator's own monthly order says about your feeder: your band, the hours it promised and the hours it gave, and whether the order says customers should be compensated. With the row from the order itself.</p>
+      <form class="ask" action="app" method="get" autocomplete="off">
+        <label class="field">
+          <span>Your area</span>
+          <select name="area" id="area" required><option value="">Choose your city or DisCo…</option></select>
+        </label>
+        <label class="field">
+          <span>Your street</span>
+          <input name="q" type="text" placeholder="e.g. Osborne Road" required>
+        </label>
+        <button class="go" type="submit">Check</button>
+      </form>
+      <p class="try">Try:
+        <a href="app?area=lagos-eko&amp;q=Osborne%20Road">Osborne Road, Ikoyi</a>
+        <a href="app?area=lagos-eko&amp;q=Admiralty%20Way">Admiralty Way, Lekki</a>
+        <a href="app?area=aedc&amp;q=1st%20Avenue">1st Avenue, Gwarinpa</a>
+        <a href="app?area=bedc&amp;q=Sapele%20Road">Sapele Road, Benin</a>
+        <a href="app?area=ibedc&amp;q=Bodija">Bodija, Ibadan</a>
+      </p>
+      <ul class="trust">
+        <li>From NERC's and LASERC's own orders</li>
+        <li>No sign-up, nothing stored</li>
+        <li>Free</li>
+      </ul>
+    </div>
+    <div class="hero-right">
+      <p class="kicker">In this month's orders</p>
+      <p class="huge">232</p>
+      <p class="lede">feeders the regulators say should <b>compensate customers</b>, out of 2,798 feeders in 11 orders across Lagos and 9 DisCos.</p>
+      <a class="sample" href="app?area=lagos-eko&amp;q=Osborne%20Road">
+        <span class="stamp">Compensate customers</span>
+        <span class="sample-name">Alagbon Local T1 · Osborne</span>
+        <span class="sample-line">Band A promises 20 h a day. It gave <b>19.86 h</b>.</span>
+        <img src="rows/laserc-epl-2026-11/comp-47.webp" alt="Row 47 of LASERC/MKTR/018/2026, page 7, as printed: Alagbon Local Osborne feeder, Ikoyi, 19.86 hours, Band A, compensate customers">
+        <span class="sample-ref">LASERC/MKTR/018/2026 · page 7 · row 47</span>
+      </a>
+    </div>
+  </section>
 
-    <section id="answer" aria-live="polite"></section>
-  </main>
+  <section class="band-strip" aria-label="What each band promises">
+    <div><b>A</b><span>20 h a day</span></div>
+    <div><b>B</b><span>16 h</span></div>
+    <div><b>C</b><span>12 h</span></div>
+    <div><b>D</b><span>8 h</span></div>
+    <div><b>E</b><span>4 h</span></div>
+    <p>What each band promises, from the service-level tables in every order.</p>
+  </section>
+
+
 
   <footer class="foot">
-    <p>Not an official NERC or LASERC service. Every answer shows the row from the order it came from, so you can check it yourself.</p>
+    <div class="inner">
+      <p>Not an official NERC or LASERC service. Data: NERC and LASERC supplementary orders, October to December 2026; Band B–E rates for NERC DisCos via the naija-grid dataset (CC BY 4.0).</p>
+      <p>Built by ph0enix for Zura Hack Beta Edition. <a href="https://github.com/phoenix-2203/wetinnercsay">Code, sources and licence (MIT)</a>.</p>
+    </div>
   </footer>
-  <script src="app.js" type="module"></script>
+  <script type="module">
+    import { AREAS } from './lib/areas.js';
+    const sel = document.getElementById('area');
+    for (const a of AREAS) sel.append(new Option(a.label, a.id));
+  </script>
 </body>
 </html>
