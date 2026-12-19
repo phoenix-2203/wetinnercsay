@@ -162,7 +162,7 @@ async def main():
                 await ctx.close()
 
         # 2. sizes and themes, landing and app
-        for path in ("/", "/app?area=lagos-eko&q=Osborne%20Road", "/app"):
+        for path in ("/", "/app?area=lagos-eko&q=Osborne%20Road", "/app", "/meter?meter=43901234567"):
             for width in (320, 390, 768, 1280):
                 for scheme in ("light", "dark"):
                     ctx, pg, errs = await open_page(base + path, width, scheme)
@@ -235,7 +235,38 @@ async def main():
             flag("landing", "search form did not open /app")
         await ctx.close()
 
-        # 6. theme toggle sticks
+        # 6. the meter page: a known code, an unknown meter, and the estimate
+        ctx, pg, errs = await open_page(base + "/meter")
+        await pg.fill("#meterNo", "45123456789")
+        await pg.click("#codeForm button")
+        await pg.wait_for_selector(".lcd", timeout=5000)
+        if (await pg.inner_text(".lcd")).strip() != "009 ↩":
+            flag("meter", "45… meter should show balance code 009 ↩")
+        await pg.fill("#meterNo", "77712345678")
+        await pg.click("#codeForm button")
+        await pg.wait_for_timeout(300)
+        if await pg.locator(".lcd").count():
+            flag("meter", "unknown meter still shows a code")
+        for d, ty, k in (("2026-12-01", "reading", "50"), ("2026-12-05", "token", "44.4"), ("2026-12-11", "reading", "60.4")):
+            await pg.fill("#logDate", d)
+            await pg.select_option("#logType", ty)
+            await pg.fill("#logKwh", k)
+            await pg.click("#logForm button[type=submit]")
+        body = await pg.evaluate("document.body.innerText")
+        if "3.4" not in body:
+            flag("meter", "estimate should show 3.4 kWh a day")
+        await pg.reload()
+        await pg.wait_for_timeout(300)
+        if await pg.locator("table.log tbody tr").count() != 3:
+            flag("meter", "log not kept after reload")
+        await pg.click("#clearLog")
+        if await pg.locator("table.log tbody tr").count():
+            flag("meter", "'Clear all' left entries")
+        if errs:
+            flag("errors", f"/meter: {errs[:2]}")
+        await ctx.close()
+
+        # 7. theme toggle sticks
         ctx, pg, errs = await open_page(base + "/", 1280, "light")
         await pg.click("#theme")
         await pg.reload()

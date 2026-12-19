@@ -45,6 +45,9 @@ It was drafted by the builder. A native speaker should read it before it is reli
 **13. Does it work on a cheap phone on 3G?**
 A Lagos search downloads about 260 KB in total, gzipped: the page (about 20 KB), fonts (95 KB), the Lagos data (38 KB) and about eight row pictures (about 13 KB each). There are no frameworks and no server calls beyond those files. The browser audit checks every page from 320 px wide.
 
+**14a. Can the app see my meter balance?**
+No. Most prepaid meters keep the balance inside the meter, and a token only works one way, so no outside app can read it unless the meter is a smart meter that reports back. The meter page helps in two ways. It gives you your meter's balance code, taken only from codes a DisCo publishes (so far, Eko's list for the meters it installs). And it estimates how long your units will last from readings you type in, saved only in your browser.
+
 ## Is it safe?
 
 **14. What happens to what I type?**

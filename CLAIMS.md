@@ -19,6 +19,8 @@ Each statement the README, video or pitch makes, what backs it, and a command or
 | MAP refunds are due as tokens by the 4th of each month, not offset against old debts | NERC Order NERC/2026/025 | quoted in `public/lib/rules.js` |
 | A former occupant's debt can't be moved to a new customer | NERC Customer Protection Regulations 2023, reg. 29(3) | `public/lib/rules.js` |
 | A DisCo has 15 working days to resolve a complaint before escalation | NERC customer complaints standards; Forum Office process | `public/lib/rules.js` |
+| Balance and pairing codes are copied word for word from Eko DisCo's published list | `public/data/meter-codes.json`, with its source URL and check date | compare with ekedp.com/metering; `npm test` (balance) |
+| The units estimate counts tokens loaded between readings and never goes below zero | `public/lib/balance.js` | `npm test` (balance) |
 | Street matching is whole-word and city first | `public/lib/search.js` | `npm test` (search) |
 | No AI writes any part of an answer at runtime | `public/` has no network calls besides its own JSON and images | read `public/app.js` |
 

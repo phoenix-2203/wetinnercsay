@@ -10,7 +10,7 @@
 |---|---|
 | **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/app?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
 | **Data** | 11 regulator orders, 2,832 feeder rows, 232 marked "compensate customers", each with a picture of its row |
-| **Check it** | `npm test` (19 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
+| **Check it** | `npm test` (22 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
 | **Built for** | Zura Hack Beta Edition, December 2026 · Social impact track |
 | **Builder** | ph0enix ([@phoenix-2203](https://github.com/phoenix-2203)) |
 
@@ -50,6 +50,10 @@ What you get back, always in this order:
 4. **The rules that apply wherever you live**, each with its source: band hours, MAP meter refunds as tokens by the 4th (NERC/2026/025), a past tenant's debt is not yours (CPR 2023, reg. 29(3)).
 
 If the orders don't name your street, you still get 2 to 4, plus "did you mean" suggestions. There is never an empty page.
+
+**Your meter** ([`/meter`](https://wetinnercsay.vercel.app/meter)). Most prepaid meters keep the balance inside the meter, so no app can read it. The meter page does two things:
+- **Balance code:** type your meter number and get its balance-check code, its keypad pairing steps and its preloaded units. These are copied word for word from the codes Eko DisCo publishes for the meters it installs, with the source shown. Meters it doesn't recognise get honest advice instead of a guess.
+- **How long will my units last:** log a few meter readings and the tokens you load. It works out your daily use, an estimate of what's left and roughly when you'll run out. Your entries are saved only in your browser.
 
 On a phone:
 
@@ -119,7 +123,7 @@ Needs Node 18+ and Python 3.10+. Viewing the site needs neither.
 ```bash
 git clone https://github.com/phoenix-2203/wetinnercsay && cd wetinnercsay
 npm start            # serves public/ at http://localhost:8000
-npm test             # 19 tests: search rules, unit maths, data integrity, letter
+npm test             # 22 tests: search rules, unit maths, data integrity, letter
 ```
 
 Rebuild the data from the regulators' files and re-check it:

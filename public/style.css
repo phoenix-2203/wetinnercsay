@@ -178,3 +178,5 @@ table.rates { width: 100%; border-collapse: collapse; font-size: 16px; }
   .nav { gap: 8px; font-size: 13px; }
   .theme { width: 32px; height: 32px; }
 }
+
+.more-link { font-weight: 800; text-decoration-color: var(--green); text-decoration-thickness: 3px; }

@@ -143,6 +143,7 @@ function moneySection(t, area, band, amount, units) {
     <table class="rates"><thead><tr><th>Band</th><th>Promise</th><th>Per kWh</th><th>${amount ? naira(amount) + ' buys' : ''}</th></tr></thead>
     <tbody>${rows}</tbody></table>
     <p class="hint">Rates for ordinary (non-maximum-demand) customers, before 7.5% VAT. ${esc(table?.source || t._nerc_source)}</p>
+    <p><a class="more-link" href="meter">Find your meter's balance code, and how many days your units will last →</a></p>
   </section>`;
 }
 

@@ -211,7 +211,7 @@ for (const bad of [[-5, 209.5], [NaN, 209.5], [100, NaN], [Infinity, 209.5]]) {
     [/\bfirst (?:tool|app) to (?:look up|search) feeders by street\b/i, 'false first claim'],
     [/\bguarantee/i, 'guarantee'],
   ];
-  const surfaces = ['README.md', 'public/index.html', 'public/app.html', 'public/app.js', 'public/lib/letter.js', 'public/lib/rules.js'];
+  const surfaces = ['README.md', 'public/index.html', 'public/app.html', 'public/meter.html', 'public/meter.js', 'public/app.js', 'public/lib/letter.js', 'public/lib/rules.js'];
   for (const f of surfaces) {
     const t = read(f);
     for (const [re, why] of banned) if (re.test(t.replace(/Don't use:[\s\S]*$/, ''))) flag('wording', `${f}: ${why}`);
@@ -224,7 +224,7 @@ for (const bad of [[-5, 209.5], [NaN, 209.5], [100, NaN], [Infinity, 209.5]]) {
 }
 
 // ---------- 8. HTML basics ----------
-for (const f of ['public/index.html', 'public/app.html']) {
+for (const f of ['public/index.html', 'public/app.html', 'public/meter.html']) {
   const t = read(f);
   for (const m of t.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(m[0])) flag('html', `${f}: image without alt`, m[0].slice(0, 60));
   for (const m of t.matchAll(/href="(#[^"]+)"/g)) if (!t.includes(`id="${m[1].slice(1)}"`)) flag('html', `${f}: link to missing anchor ${m[1]}`);
