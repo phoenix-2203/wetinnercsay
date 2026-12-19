@@ -170,3 +170,10 @@ table.rates { width: 100%; border-collapse: collapse; font-size: 16px; }
 .foot { background: var(--black); color: #FFF6D6; padding: 28px clamp(16px, 4vw, 40px); font-size: 14px; }
 .foot .inner { max-width: 980px; margin: 0 auto; display: grid; gap: 8px; }
 .foot a { color: var(--yellow); }
+@media (max-width: 360px) {
+  .bar { padding-left: 12px; padding-right: 12px; }
+  .logo { font-size: 18px; gap: 6px; }
+  .logo svg { width: 24px; height: 24px; }
+  .nav { gap: 8px; font-size: 13px; }
+  .theme { width: 32px; height: 32px; }
+}
