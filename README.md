@@ -4,11 +4,11 @@
 
 "Wetin NERC say?" is Pidgin for "what does NERC say?".
 
-![An answer for Osborne Road, Ikoyi: two feeders marked "compensate customers", each with the row as printed in LASERC's November 2026 order](docs/screens/lagos-osborne.png)
+[![WetinNERCSay landing page: "Light no dey? Wetin NERC say?" with a street search, and 232 feeders marked compensate customers, showing the Osborne Road row from LASERC's November 2026 order](docs/screens/landing.png)](https://wetinnercsay.vercel.app/)
 
 | | |
 |---|---|
-| **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
+| **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/app?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
 | **Data** | 11 regulator orders, 2,798 feeder rows, 232 marked "compensate customers", each with a picture of its row |
 | **Check it** | `npm test` (13 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
 | **Built for** | Zura Hack Beta Edition, December 2026 · Social impact track |
@@ -51,6 +51,14 @@ What you get back, always in this order:
 
 If the orders don't name your street, you still get 2 to 4, plus "did you mean" suggestions. There is never an empty page.
 
+On a phone:
+
+| Osborne Road, Lagos | 1st Avenue, Abuja | Enugu |
+|---|---|---|
+| ![Two Osborne Road feeders marked compensate customers, each with the row from LASERC/MKTR/018/2026](docs/screens/lagos-osborne.png) | ![Feeder D2_M42_K6, 18.81 hours, with the row from NERC's scanned order ORDER/NERC/2026/122](docs/screens/abuja-1st-avenue.png) | ![Notice explaining that NERC's Enugu order repeats Benin DisCo's tables](docs/screens/enugu-notice.png) |
+
+The look (Lagos danfo yellow and black, Anton, Bricolage Grotesque, Geist Mono), the mark and the link-preview cover are in [`docs/brand/`](docs/brand).
+
 ## What it covers
 
 | Area | Regulator | Order | Rows | Compensate |
@@ -91,7 +99,7 @@ Every order is listed with its URL and SHA-256 in [`scripts/sources.json`](scrip
 | Row picture | header strip plus the row, cut from the page | same, from the 300 dpi scan |
 | Output | [`public/data/lagos.json`](public/data/lagos.json) | [`public/data/nerc/*.json`](public/data/nerc) |
 
-The site is static: plain HTML, CSS and JavaScript in [`public/`](public), with no build step and no server. Search, maths and the letter are pure functions in [`public/lib/`](public/lib) so they can be tested in Node.
+The site is static: plain HTML, CSS and JavaScript in [`public/`](public), with no build step and no server. `/` is the landing page and `/app` is the tool; both have light and dark mode. Search, maths and the letter are pure functions in [`public/lib/`](public/lib) so they can be tested in Node.
 
 ## Limits
 
