@@ -1,0 +1,33 @@
+{
+  "_about": "Balance-check and pairing codes as published by the DisCo for the meters it installs. Copied word for word. Meters are matched by the longest prefix of the meter number.",
+  "sources": {
+    "eko": {
+      "disco": "Eko Electricity Distribution (Eko DisCo)",
+      "url": "https://ekedp.com/metering",
+      "page": "Find your meter type",
+      "checked": "2026-12-19"
+    }
+  },
+  "meters": [
+    { "source": "eko", "prefix": "04", "pattern": "04*********", "preloaded_kwh": 100, "balance": "#009#",
+      "pairing": ["Dial #036#", "Enter the 11-digit meter serial number", "Meter displays “rF CON” + ✓ (success) or ✗ (unsuccessful)"] },
+    { "source": "eko", "prefix": "430", "pattern": "430*********", "preloaded_kwh": 100, "balance": "10 ↩",
+      "pairing": ["Sequence: 755204 ↩", "Then the last 9 digits of the meter number ↩"] },
+    { "source": "eko", "prefix": "43902", "pattern": "43902******", "preloaded_kwh": 100, "balance": "10 ↩",
+      "pairing": ["Sequence: 755204 ↩", "Then the last 9 digits of the meter number ↩"] },
+    { "source": "eko", "prefix": "43901", "pattern": "43901******", "preloaded_kwh": 100, "balance": "01 ↩",
+      "pairing": ["Sequence: 755204 ↩"] },
+    { "source": "eko", "prefix": "45", "pattern": "45*********", "preloaded_kwh": 200, "balance": "009 ↩",
+      "pairing": ["Sequence: 755204 ↩"],
+      "note": "Ensure the CIU is connected directly to the load side of the meter (not via inverter or ATS). If out of units, keep batteries in the CIU and switch on utility supply, not an alternative source." },
+    { "source": "eko", "prefix": "95", "pattern": "95*********", "preloaded_kwh": 20, "balance": "019 ↩",
+      "pairing": ["Sequence: “900” + the meter's 11-digit serial number", "CIU displays “WRITE OK”, then “COM SETTING”, then “SYN”"] },
+    { "source": "eko", "prefix": "0101", "pattern": "0101*********", "preloaded_kwh": 300, "balance": "01 ↩",
+      "pairing": ["Code: 5258 + [ignore first 4 digits] + [ignore last digit] ↩", "e.g. Meter 0101 XXXX YYYY Z → Pairing code 5258 XXXX YYYY"],
+      "note": "Ensure the CIU is connected directly to the load side of the meter (not via inverter or ATS). If out of units, keep batteries in the CIU and switch on utility supply, not an alternative source." },
+    { "source": "eko", "prefix": "0179", "pattern": "0179*******", "preloaded_kwh": 100, "balance": "07 ↩",
+      "pairing": ["Sequence: “888888” + the meter's 13-digit serial number"] },
+    { "source": "eko", "prefix": "62", "pattern": "62*********", "preloaded_kwh": 100, "balance": "801 ↩",
+      "pairing": ["Sequence: 9999 + Meter Number + Enter ↩"] }
+  ]
+}
