@@ -17,9 +17,9 @@
   <header class="bar">
     <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6h44a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H30L14 62V50h-4a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="currentColor"/><path d="M38 10 20 33h11l-5 15 19-23H34z" fill="#FFC400"/></svg>WETIN NERC SAY</a>
     <nav class="nav">
-      <a class="hide-sm" hidden href="#how">How it works</a>
-      <a class="hide-sm" hidden href="#coverage">Coverage</a>
-      <a class="hide-sm" hidden href="#faq">FAQ</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#coverage">Coverage</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
       <a href="app">Open the app</a>
       <button id="theme" class="theme" type="button" aria-label="Switch light or dark">
         <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z" fill="currentColor"/></svg>
@@ -78,7 +78,137 @@
     <p>What each band promises, from the service-level tables in every order.</p>
   </section>
 
+  <main class="land">
+    <section class="block" id="problem">
+      <p class="num">01 · The problem</p>
+      <h2>The answer exists. Nobody can read it.</h2>
+      <div class="cols3">
+        <div>
+          <h3>It is published every month</h3>
+          <p>NERC, and LASERC in Lagos, measure every feeder each month. Feeders that fail their band are named in the order, with the streets they serve, the hours they gave and a remark like <b>COMPENSATE CUSTOMERS</b>.</p>
+        </div>
+        <div>
+          <h3>But as scanned PDFs</h3>
+          <p>NERC's orders are images of paper. You can't search them for your street. Each one runs 14 to 27 pages, and there is one for every DisCo, every month.</p>
+        </div>
+        <div>
+          <h3>And by feeder code</h3>
+          <p>You know your street. The order knows <code>132KV GIS DAWAKI TS_33KV FDR D2_M42_K6</code>. Without the row in your hand, a complaint is your word against the DisCo's.</p>
+        </div>
+      </div>
+    </section>
 
+    <section class="block" id="how">
+      <p class="num">02 · How it works</p>
+      <h2>From the regulator's PDF to your street, in four steps.</h2>
+      <ol class="steps">
+        <li><div><b>We download the orders.</b> 11 supplementary orders from nerc.gov.ng and LASERC, each pinned by its SHA-256 so nobody can swap them.</div></li>
+        <li><div><b>We read every table.</b> LASERC's PDFs have text. NERC's are scans, so OpenCV finds each table's lines and OCR reads it one column at a time.</div></li>
+        <li><div><b>We cut a picture of every row.</b> 2,798 of them, straight from the page, so the answer always comes with its proof.</div></li>
+        <li><div><b>You search by street, in your own area.</b> Whole words only, your DisCo's order only. "Wuse" never matches "Wusu".</div></li>
+      </ol>
+    </section>
+
+    <section class="block" id="get">
+      <p class="num">03 · What you get</p>
+      <h2>Four answers, every time. Never an empty page.</h2>
+      <div class="cols2">
+        <div class="get"><span class="tag red">Your feeder</span><p>Every feeder that names your street, "compensate" first: band, hours promised and given, the remark, and the row from the order with its number, page and link.</p></div>
+        <div class="get"><span class="tag">Your money</span><p>What your payment should buy at each band, with VAT. Add the units you got and see how much of your money didn't become light.</p></div>
+        <div class="get"><span class="tag green">Your complaint</span><p>A letter to your DisCo in English or Pidgin that cites the order, page and row, asks for a ticket number and names the 15 working-day escalation.</p></div>
+        <div class="get"><span class="tag green">Your rights</span><p>Rules that hold anywhere, each with its source: MAP refunds as tokens by the 4th, and a past tenant's debt is not yours.</p></div>
+      </div>
+    </section>
+
+    <section class="black-band" id="finding">
+      <p class="num">04 · Found while building it</p>
+      <h2>NERC's December order for Enugu prints Benin's feeders.</h2>
+      <p>Pages 11 onward of the order for Enugu DisCo (ORDER/NERC/2026/124) repeat Benin DisCo's tables row for row: Warri, Sapele and Benin City feeders. So the app shows no Enugu feeders from it and tells Enugu users why, instead of giving them someone else's answer. <code>npm run verify</code> re-checks this from both PDFs.</p>
+    </section>
+
+    <section class="block" id="coverage">
+      <p class="num">05 · Coverage</p>
+      <h2>Lagos and nine DisCos.</h2>
+      <div class="tablewrap">
+        <table class="cov">
+          <thead><tr><th>Area</th><th>Order</th><th>Feeders</th><th>Compensate</th></tr></thead>
+          <tbody>
+            <tr><td>Lagos, Eko area</td><td>LASERC/MKTR/018/2026 · Nov</td><td>430</td><td>70</td></tr>
+            <tr><td>Lagos, Ikeja Electric area</td><td>LASERC/MKTR/016 · Oct</td><td>384</td><td>43</td></tr>
+            <tr><td>Oyo, Ogun, Osun, Kwara · IBEDC</td><td>ORDER/NERC/2026/126 · Dec</td><td>402</td><td>33</td></tr>
+            <tr><td>Edo, Delta, Ondo, Ekiti · BEDC</td><td>December 2026</td><td>256</td><td>28</td></tr>
+            <tr><td>FCT, Kogi, Nasarawa, Niger · AEDC</td><td>ORDER/NERC/2026/122 · Dec</td><td>384</td><td>25</td></tr>
+            <tr><td>Kano, Jigawa, Katsina · KEDCO</td><td>ORDER/NERC/2026/130 · Dec</td><td>211</td><td>15</td></tr>
+            <tr><td>Plateau, Bauchi, Benue, Gombe · JED</td><td>ORDER/NERC/2026/128 · Dec</td><td>180</td><td>9</td></tr>
+            <tr><td>Rivers, Bayelsa, Cross River, Akwa Ibom · PHED</td><td>ORDER/NERC/2026/131 · Dec</td><td>225</td><td>8</td></tr>
+            <tr><td>Adamawa, Taraba, Borno, Yobe · YEDC</td><td>ORDER/NERC/2026/132 · Dec</td><td>136</td><td>1</td></tr>
+            <tr><td>Kaduna, Kebbi, Sokoto, Zamfara · KAEDC</td><td>ORDER/NERC/2026/129 · Dec</td><td>190</td><td>0</td></tr>
+            <tr><td>Enugu, Anambra, Abia, Imo, Ebonyi · EEDC</td><td>ORDER/NERC/2026/124 · Dec</td><td>0*</td><td>0*</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">* Withheld: the order repeats Benin DisCo's tables (see 04).</p>
+    </section>
+
+    <section class="block" id="who">
+      <p class="num">06 · Who it's for</p>
+      <h2>Anyone who pays for light.</h2>
+      <ul class="who">
+        <li><div><b>The tenant on a Band A street</b> paying ₦209.50 a unit and getting less than 20 hours.</div></li>
+        <li><div><b>The shop owner</b> whose ₦10,000 token came back as far fewer units than it should buy.</div></li>
+        <li><div><b>The new tenant</b> handed the last occupant's debt.</div></li>
+        <li><div><b>The estate or street association</b> that wants one letter, citing one row, for everyone on the feeder.</div></li>
+        <li><div><b>The reporter</b> checking which feeders failed this month, and where.</div></li>
+        <li><b>The DisCo's own customer care</b>, who can see the same row the customer sees.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="compare">
+      <p class="num">07 · Compared</p>
+      <h2>What else you can do today.</h2>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>Call customer care</th><th>Read the PDFs yourself</th><th>Street lookup sites</th><th>WetinNERCSay</th></tr></thead>
+          <tbody>
+            <tr><td>Search by street</td><td>–</td><td>No (scans)</td><td>Yes, some cities</td><td>Yes, Lagos + 9 DisCos</td></tr>
+            <tr><td>Shows the order's own row</td><td>No</td><td>Yes, if you find it</td><td>No</td><td>Yes, every answer</td></tr>
+            <tr><td>Says what the order says should happen</td><td>Sometimes</td><td>Yes</td><td>Partly</td><td>Yes, in plain words</td></tr>
+            <tr><td>Checks what your money should buy</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Drafts the complaint, in Pidgin too</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Tells you your compensation amount</td><td>Sometimes</td><td>No</td><td>No</td><td>No, the orders don't state it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="proof">
+      <p class="num">08 · Proof</p>
+      <h2>Check us, not just the DisCo.</h2>
+      <div class="proof">
+        <div><b>13</b><span>tests pass: <code>npm test</code></span></div>
+        <div><b>11</b><span>orders re-downloaded and hash-checked: <code>npm run verify</code></span></div>
+        <div><b>2,798</b><span>row pictures, each linked to its page in the regulator's PDF</span></div>
+        <div><b>0</b><span>AI-written facts: answers come from the rows and your numbers only</span></div>
+      </div>
+      <p><a class="btn" href="https://github.com/phoenix-2203/wetinnercsay">Read the code</a> <a class="btn ghost" href="https://github.com/phoenix-2203/wetinnercsay/blob/main/CLAIMS.md">Every claim, with its check</a></p>
+    </section>
+
+    <section class="block" id="faq">
+      <p class="num">09 · FAQ</p>
+      <h2>Questions.</h2>
+      <details><summary>Is this official?</summary><p>No. It is an independent tool that reads the regulators' public orders. Every answer shows the row it came from and links to the page in the regulator's PDF, so you can check it yourself.</p></details>
+      <details><summary>Which feeder is mine?</summary><p>The orders name only major streets, and a street can be served by more than one feeder. The app shows every feeder that names your street. Your DisCo, and sometimes your bill, can confirm which one is yours.</p></details>
+      <details><summary>How much compensation will I get?</summary><p>The orders mark feeders for compensation but don't state an amount per customer, so we don't guess one. The letter asks your DisCo how and when it will be applied.</p></details>
+      <details><summary>Why can't I see Enugu feeders?</summary><p>Because NERC's December 2026 order for Enugu DisCo repeats Benin DisCo's tables. Showing those would give you the wrong answer.</p></details>
+      <details><summary>Are the NERC rows exact?</summary><p>NERC publishes scans, so the text is read by OCR and can carry small misreadings. The row picture next to each answer is the original, and it wins.</p></details>
+      <details><summary>Do you store my street or my payment?</summary><p>No. The search runs in your browser on files published with the site. Nothing you type is sent anywhere.</p></details>
+    </section>
+  </main>
+
+  <section class="cta">
+    <h2>Light no dey? Check wetin NERC say.</h2>
+    <a class="go big-go" href="app">Check your street</a>
+  </section>
 
   <footer class="foot">
     <div class="inner">
