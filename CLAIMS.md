@@ -6,6 +6,7 @@ Each statement the README, video or pitch makes, what backs it, and a command or
 |---|---|---|
 | The app reads 11 regulator orders | URL, order number and SHA-256 of each in `scripts/sources.json` | `npm run verify` (downloads all 11 again, compares hashes) |
 | 2,832 feeder rows, 232 marked "compensate customers", 14 upgrades | `public/data/lagos.json`, `public/data/nerc/*.json` | `node -e` over the JSON, or `npm test` (data integrity) |
+| Every hours figure on a NERC 'compensate' row matches the scan (77 rows) | 72 agree with an independent second OCR read at 400 dpi, cell by cell; the other 5 (where the second read couldn't place the row) were checked by eye against their row pictures | `npm run audit:ocr` |
 | Every row has a picture cut from its order | `img` field on every row; files in `public/rows/` | `npm test`: "every row has its order, a picture on disk…" |
 | Osborne Road, Ikoyi: feeder ALAGBON LOCAL T1 OSBORNE, 19.86 h, compensate customers | LASERC/MKTR/018/2026, page 7, row 47 | `npm run verify` re-reads the row with pdfplumber |
 | 1st Avenue, Gwarinpa: feeder D2_M42_K6, 18.81 h, compensate customers | ORDER/NERC/2026/122, page 11, row 1 (scan) | `npm run verify` re-OCRs page 11 |

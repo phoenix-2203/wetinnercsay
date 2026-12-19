@@ -8,7 +8,8 @@
     "test": "node --test tests/*.test.js",
     "verify": "python3 scripts/verify.py",
     "start": "npx --yes serve@14 public -l 8000",
-    "audit": "node scripts/audit.mjs && python3 scripts/audit_ui.py"
+    "audit": "node scripts/audit.mjs && python3 scripts/audit_ui.py",
+    "audit:ocr": "python3 scripts/audit_ocr.py"
   },
   "license": "MIT"
 }
