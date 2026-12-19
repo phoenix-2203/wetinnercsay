@@ -16,3 +16,9 @@ test('bad input gives null, not NaN', () => {
   assert.equal(unitsFor(1000, 0), null);
   assert.equal(unaccounted(1000, -1, 209.5), null);
 });
+
+test('infinite or non-numeric input gives null', () => {
+  assert.equal(unitsFor(Infinity, 209.5), null);
+  assert.equal(unitsFor('abc', 209.5), null);
+  assert.equal(unaccounted(1000, Infinity, 209.5), null);
+});

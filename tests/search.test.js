@@ -39,3 +39,11 @@ test('an unknown street returns no matches, not an error', () => {
   const r = search(lagos, 'Zzyzx Close');
   assert.equal(r.total, 0);
 });
+
+test('a lone "Road" or a number is too vague to match anything', () => {
+  for (const q of ['Road', 'street', '12', '1st']) {
+    const r = search(lagos, q);
+    assert.equal(r.total, 0, q);
+    assert.equal(r.tooVague, true, q);
+  }
+});

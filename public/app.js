@@ -54,12 +54,14 @@ function verdict(row, list) {
   const band = row.band || list.find((r) => r.band)?.band || '';
   const promised = row.min_hours ?? list.find((r) => r.min_hours)?.min_hours ?? BAND_HOURS[band];
   if (row.status === 'compensate') {
-    const got = row.hours != null ? `${row.hours.toFixed(2)} h a day` : row.hours_text.toLowerCase();
+    const got = row.hours != null
+      ? `delivered ${row.hours.toFixed(2)} hours a day`
+      : `has no hours figure in the order, which records it as “${esc(row.hours_text.toLowerCase())}”`;
     return {
       tone: 'bad',
       badge: 'Order says: compensate customers',
       line: `Band ${band || 'A'} promises at least ${promised || 20} hours a day. `
-        + `This feeder delivered ${esc(got)}. The order lists it under feeders whose customers are to be compensated.`,
+        + `This feeder ${got}. The order lists it under feeders whose customers are to be compensated.`,
       band: band || 'A', promised: promised || 20,
     };
   }
@@ -71,9 +73,12 @@ function verdict(row, list) {
   if (row.status === 'downgrade') {
     return { tone: 'bad', badge: 'Order says: downgrade', line: esc(row.remark), band, promised };
   }
-  return { tone: 'plain', badge: `Band ${esc(band || '?')}`,
-    line: promised ? `The order commits this feeder to at least ${promised} hours of supply a day.` : '',
-    band, promised };
+  let line = promised ? `The order commits this feeder to at least ${promised} hours of supply a day.` : '';
+  if (row.min_from_band) line += ' (The hours figure was unreadable in the scan, so this is the band’s standard minimum.)';
+  if (band && row.min_hours != null && !row.min_from_band && BAND_HOURS[band] !== row.min_hours) {
+    line = `The order prints Band ${esc(band)} with a minimum of ${row.min_hours} hours a day, although Band ${esc(band)} normally means at least ${BAND_HOURS[band]}. Check the row below; you can ask your DisCo which is right.`;
+  }
+  return { tone: 'plain', badge: `Band ${esc(band || '?')}`, line, band, promised };
 }
 
 function card(row, data) {
@@ -191,6 +196,9 @@ async function ask(e) {
       <p class="hint">A street can be served by more than one feeder. Your DisCo can tell you which one is yours; it is also printed on some bills.</p>`;
     html += res.matches.map((r) => card(r, data)).join('');
     if (res.total > res.matches.length) html += `<p class="hint">Showing the first ${res.matches.length}. Add more of your address to narrow it down.</p>`;
+  } else if (res.tooVague) {
+    html += `<h2>Add a name to “${esc(q)}”</h2>
+      <p class="hint">Words like “road”, “street” or a number on their own match half the orders. Type the street’s name, e.g. “Osborne Road” or “Admiralty Way”.</p>`;
   } else {
     html += `<h2>No feeder in ${esc(where)} lists “${esc(q)}” by name</h2>
       <p class="hint">The orders only name major streets. Try a bigger road or landmark near you.</p>`;

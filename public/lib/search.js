@@ -42,9 +42,12 @@ const STATUS_RANK = { compensate: 0, downgrade: 1, upgrade: 2, other: 3, list: 4
 export function search(rows, query, { limit = 8 } = {}) {
   const q = words(query);
   const key = q.filter((w) => !STOP.has(w));
+  // "Road" or "12" alone says nothing about where you live: ask for more.
+  if (!key.length || (key.every(isWeak) && q.length < 2)) {
+    return { matches: [], nearby: [], query: q, total: 0, tooVague: q.length > 0 };
+  }
   const phraseOnly = key.every(isWeak);
-  const need = key.length ? key : q;
-  if (!need.length) return { matches: [], nearby: [], query: q, total: 0 };
+  const need = key;
   const phrase = q.join(' ');
   const matches = [];
   const nearby = [];
