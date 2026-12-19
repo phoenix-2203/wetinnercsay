@@ -77,7 +77,9 @@ The look (Lagos danfo yellow and black, Anton, Bricolage Grotesque, Geist Mono),
 
 Every order is listed with its URL and SHA-256 in [`scripts/sources.json`](scripts/sources.json).
 
-**A finding along the way:** NERC's December 2026 order for Enugu DisCo (EEDC) prints Benin DisCo's (BEDC) feeder tables, row for row: Warri, Sapele and Benin City feeders. The app shows no Enugu feeders from it and tells EEDC users why. `npm run verify` re-checks this from the two PDFs.
+**Two findings along the way.** LASERC's website lists a November 2026 order for Ikeja Electric, but the link serves the October order byte for byte, so October is the newest IE order the app can use; IE users see a note saying so.
+
+**And:** NERC's December 2026 order for Enugu DisCo (EEDC) prints Benin DisCo's (BEDC) feeder tables, row for row: Warri, Sapele and Benin City feeders. The app shows no Enugu feeders from it and tells EEDC users why. `npm run verify` re-checks this from the two PDFs.
 
 ## What makes it different
 

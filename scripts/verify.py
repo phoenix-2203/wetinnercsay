@@ -10,6 +10,7 @@
    - ORDER/NERC/2026/122 (AEDC), a scan: feeder D2_M42_K6, Gwarinpa,
      18.81 h, COMPENSATE CUSTOMERS (re-OCR'd from page 11).
    - EEDC's order really repeats BEDC's feeder table (page 11 OCR text matches).
+   - LASERC's 'November 2026' IE link really serves the October order.
 Exits non-zero if anything disagrees.
 """
 import hashlib
@@ -87,6 +88,12 @@ def main():
     same = sum(1 for l in a.splitlines() if l.strip() and l in b.splitlines())
     check(same >= 15 and "SAPELE" in b.upper(),
           f"EEDC order page 11 repeats BEDC's page 11 ({same} identical OCR lines, mentions Sapele)")
+
+    # 4. LASERC's "November 2026" IE order links to the October order.
+    ie = next(s for s in sources["lagos"] if s["id"] == "laserc-ie-2026-10")
+    if ie.get("notice_check_url"):
+        digest = download(ie["notice_check_url"], tmp / "ie-november-link.pdf")
+        check(digest == ie["sha256"], "LASERC's 'November 2026' IE link serves the October order (same SHA-256)")
 
     print(f"\n{len(failures)} failure(s)")
     sys.exit(1 if failures else 0)

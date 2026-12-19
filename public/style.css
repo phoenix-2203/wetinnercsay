@@ -132,6 +132,7 @@ figcaption a { font-weight: 800; color: var(--ink); text-decoration-color: var(-
 
 .note { padding: 12px 14px; margin: 16px 0; font-size: 15px; border: 4px solid var(--rule); }
 .note.warn { background: var(--yellow); color: var(--black); border-color: var(--black); }
+.note.info { background: var(--card); }
 .near { padding-left: 20px; }
 .near li { margin: 6px 0; }
 button.link {

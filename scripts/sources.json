@@ -10,7 +10,9 @@
       "order_no": "LASERC/MKTR/016",
       "effective": "2026-10-01",
       "url": "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795448651737-LASERC-IEEL-IKEJA_October_2026-1-.pdf",
-      "sha256": "58214bd1a709bc1e4c6d3b44e27600c9b6fdbda13db614310108f275ded6965f"
+      "sha256": "58214bd1a709bc1e4c6d3b44e27600c9b6fdbda13db614310108f275ded6965f",
+      "notice": "This is the newest Ikeja Electric order we can read. LASERC's website lists a November 2026 order for IE, but the file it links to is this October order, byte for byte (checked 19 December 2026).",
+      "notice_check_url": "https://laserc-storage.lon1.digitaloceanspaces.com/upload/75725111-8b39-4f3e-8dcc-22ed21e9b5d8/1795449991178-ie-LASERC-IEEL-IKEJA_October_2026-1-.pdf"
     },
     {
       "id": "laserc-epl-2026-11",

@@ -161,6 +161,8 @@ def build_order(src):
                                   "order_no", "effective", "url", "sha256")}
     order["measured"] = clean(measured)
     order["pages"] = len(pdf.pages)
+    if src.get("notice"):
+        order["notice"] = src["notice"]
     return order, feeders
 
 

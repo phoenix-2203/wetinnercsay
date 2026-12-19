@@ -177,8 +177,8 @@ function rulesSection(area) {
 }
 
 function orderNotes(data) {
-  return data.orders.filter((o) => o.known_issue).map((o) => `
-    <div class="note warn"><b>About ${esc(o.order_no)}:</b> ${esc(o.known_issue)}</div>`).join('');
+  return data.orders.filter((o) => o.known_issue || o.notice).map((o) => `
+    <div class="note ${o.known_issue ? 'warn' : 'info'}"><b>About ${esc(o.order_no)}:</b> ${esc(o.known_issue || o.notice)}</div>`).join('');
 }
 
 async function ask(e) {

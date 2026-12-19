@@ -10,6 +10,7 @@ Each statement the README, video or pitch makes, what backs it, and a command or
 | Osborne Road, Ikoyi: feeder ALAGBON LOCAL T1 OSBORNE, 19.86 h, compensate customers | LASERC/MKTR/018/2026, page 7, row 47 | `npm run verify` re-reads the row with pdfplumber |
 | 1st Avenue, Gwarinpa: feeder D2_M42_K6, 18.81 h, compensate customers | ORDER/NERC/2026/122, page 11, row 1 (scan) | `npm run verify` re-OCRs page 11 |
 | NERC's EEDC December 2026 order repeats BEDC's feeder tables | Page 11 of both orders | `npm run verify` (37 identical OCR lines on our run; mentions Sapele) |
+| LASERC's 'November 2026' IE order link serves the October order | Same SHA-256 as LASERC/MKTR/016 | `npm run verify` |
 | ₦10,000 at Band A buys 44.4 kWh | ₦209.50/kWh plus 7.5% VAT, `public/lib/money.js` | `npm test` (money) |
 | ₦5,000 at Band A with 4.5 kWh received leaves ₦3,986.54 unaccounted | same formula | `npm test` (money) |
 | Band A is ₦209.50 per kWh | LASERC orders' tariff tables (text); AEDC December order page 7 (OCR) | `public/data/tariffs.json` source notes |
