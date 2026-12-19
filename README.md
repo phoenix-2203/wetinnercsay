@@ -10,7 +10,7 @@
 |---|---|
 | **Try it** | **[wetinnercsay.vercel.app](https://wetinnercsay.vercel.app/app?area=lagos-eko&q=Osborne%20Road)**, no sign-up · or run it locally (see [Run it](#run-it)) |
 | **Data** | 11 regulator orders, 2,832 feeder rows, 232 marked "compensate customers", each with a picture of its row |
-| **Check it** | `npm test` (25 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
+| **Check it** | `npm test` (28 tests) · `npm run verify` re-downloads every order and re-reads anchor rows from the PDFs |
 | **Built for** | Zura Hack Beta Edition, December 2026 · Social impact track |
 | **Builder** | ph0enix ([@phoenix-2203](https://github.com/phoenix-2203)) |
 
@@ -46,7 +46,7 @@ What you get back, always in this order:
 
 1. **Feeders that mention your street** in your own DisCo's order, compensation rows first. Each card shows the band, the hours promised and delivered, the order's remark, and **a picture of the row cut from the order**, with the order number, page, row, effective date and a link to that page of the PDF.
 2. **What your money should buy** at each band, using your DisCo's rates plus 7.5% VAT. Add what you paid and the units you got, and it shows how much of the payment was not turned into units.
-3. **A complaint, ready to send**, in English or Pidgin, built only from facts on screen. It asks for the compensation or a breakdown of deductions and names the escalation route (LASERC in Lagos, NERC's Forum Office elsewhere) after 15 working days.
+3. **A complaint, ready to send**, in English or Pidgin, built only from facts on screen. It asks for the compensation or a breakdown of deductions and names the escalation route (LASERC in Lagos, NERC's Forum Office elsewhere) after 15 working days. Under it are your DisCo's complaint email and phone, taken only from its own website with the date we checked, a **Send by email** button that opens your mail app with the letter filled in, and the NERC Forum Offices in your DisCo's area for the next step ([`public/data/contacts.json`](public/data/contacts.json)).
 4. **The rules that apply wherever you live**, each with its source: band hours, MAP meter refunds as tokens by the 4th (NERC/2026/025), a past tenant's debt is not yours (CPR 2023, reg. 29(3)).
 
 If the orders don't name your street, you still get 2 to 4, plus "did you mean" suggestions. There is never an empty page.
@@ -124,7 +124,7 @@ Needs Node 18+ and Python 3.10+. Viewing the site needs neither.
 ```bash
 git clone https://github.com/phoenix-2203/wetinnercsay && cd wetinnercsay
 npm start            # serves public/ at http://localhost:8000
-npm test             # 25 tests: search rules, unit maths, data integrity, meter, appliances
+npm test             # 28 tests: search rules, unit maths, data integrity, meter, appliances, contacts
 ```
 
 Rebuild the data from the regulators' files and re-check it:

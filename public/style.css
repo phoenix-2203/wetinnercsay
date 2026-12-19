@@ -165,7 +165,27 @@ table.rates { width: 100%; border-collapse: collapse; font-size: 16px; }
   width: 100%; font: 14px/1.55 var(--mono); resize: vertical; padding: 12px; border: 3px solid var(--rule);
   background: var(--paper); color: var(--ink);
 }
-#copy { margin-top: 10px; font-size: 24px; padding: 10px 24px; }
+#copy {
+  font: 24px/1 var(--display); text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 24px; cursor: pointer;
+  background: var(--card); color: var(--ink); border: 3px solid var(--rule);
+}
+.sendrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: stretch; }
+#sendMail {
+  background: var(--green); color: #fff; font: 24px/1 var(--display); text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 12px 24px; text-decoration: none; display: inline-flex; align-items: center;
+}
+#sendMail:hover { background: #006a3d; }
+#sendMail[hidden] { display: none; }
+.sendto { border: 3px solid var(--rule); background: var(--paper); padding: 12px 14px; margin-top: 6px; }
+.sendto h3 { font: 20px/1.15 var(--display); text-transform: uppercase; margin: 0 0 6px; }
+.contacts { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 6px; }
+.contacts li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; font: 15px/1.4 var(--mono); overflow-wrap: anywhere; }
+.contacts li > span:first-child { font: 700 13px/1.6 var(--sans); text-transform: uppercase; color: var(--muted); }
+.forum .contacts li { grid-template-columns: 110px minmax(0, 1fr); }
+.contacts a { color: var(--ink); text-decoration-color: var(--green); text-decoration-thickness: 2px; }
+.sendto .src { font: 13px/1.4 var(--mono); color: var(--muted); }
+.forum summary { cursor: pointer; font-weight: 700; margin-top: 8px; }
+@media (max-width: 480px) { .contacts li, .forum .contacts li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 
 /* ---- footer ---- */
 .foot { background: var(--black); color: #FFF6D6; padding: 28px clamp(16px, 4vw, 40px); font-size: 14px; }

@@ -3,6 +3,7 @@ import { search, sameFeeder } from './lib/search.js';
 import { unitsFor, unaccounted, naira, kwh, VAT } from './lib/money.js';
 import { RULES, BAND_HOURS } from './lib/rules.js';
 import { draftLetter } from './lib/letter.js';
+import { mailto, telHref, subjectFor } from './lib/contacts.js';
 
 const DISCO_NAMES = {
   IE: 'Ikeja Electric', Eko: 'Eko Electricity (Eko Power)', AEDC: 'Abuja Electricity Distribution Company (AEDC)',
@@ -20,6 +21,9 @@ const answer = $('#answer');
 const cache = new Map();
 let tariffs = null;
 const getTariffs = () => (tariffs ??= fetch('data/tariffs.json').then((r) => r.json()));
+let contacts = null;
+let contactsP = null;
+const getContacts = () => (contactsP ??= fetch('data/contacts.json').then((r) => r.json()).then((c) => (contacts = c)));
 
 for (const a of AREAS) {
   const o = document.createElement('option');
@@ -155,8 +159,12 @@ function letterSection() {
       <button type="button" class="tab" data-lang="pcm" aria-selected="false">Pidgin</button>
     </div>
     <textarea id="letterText" rows="16" spellcheck="false"></textarea>
-    <button type="button" id="copy">Copy</button>
-    <p class="hint">Fill in the parts in [brackets]. Send it to your DisCo by email or through its customer care, and keep the ticket number.</p>
+    <div class="sendrow">
+      <a class="btn" id="sendMail" href="#" hidden>Send by email</a>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <p class="hint" id="sendNote">Fill in the parts in [brackets] first. Keep the ticket number they give you.</p>
+    <div id="sendTo"></div>
   </section>`;
 }
 
@@ -167,7 +175,43 @@ function renderLetter() {
   const order = row && data.orders.find((o) => o.id === row.order);
   const disco = DISCO_NAMES[row ? order.disco_short : area.disco] || 'your DisCo';
   $('#letterText').value = draftLetter({ lang, disco, regulator: area.regulator, street: q, row, order, money });
+  renderSendTo(row ? order.disco_short : area.disco, disco, area);
   document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
+}
+
+function renderSendTo(key, name, area) {
+  const box = $('#sendTo');
+  const btn = $('#sendMail');
+  const c = key && contacts?.discos[key];
+  if (!c) {
+    btn.hidden = true;
+    box.innerHTML = `<p class="hint">Pick Ikeja Electric or Eko area above to see where to send it.</p>`;
+    return;
+  }
+  const checked = new Date(contacts.checked).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const host = new URL(c.source).hostname.replace(/^www\./, '');
+  btn.hidden = !c.email;
+  if (c.email) {
+    const m = mailto(c.email, subjectFor(state.lang, state.q), $('#letterText').value);
+    btn.href = m.href;
+    btn.dataset.fits = String(m.fits);
+  }
+  const lines = [
+    c.email ? `<li><span>Email</span><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>` : '',
+    c.phones.length ? `<li><span>Call</span><span class="nums">${c.phones.map((p) => `<a href="${telHref(p)}">${esc(p)}</a>`).join(' · ')}</span></li>` : '',
+    c.form ? `<li><span>Form</span><a href="${esc(c.form)}" rel="noopener">Log a complaint online</a></li>` : '',
+  ].join('');
+  const forum = contacts.forum.offices[key];
+  const next = area.regulator === 'LASERC'
+    ? `<p class="hint"><b>If they don't fix it in 15 working days:</b> take it to LASERC. ${esc(contacts.laserc)}</p>`
+    : forum ? `<details class="forum"><summary>If they don't fix it in 15 working days: NERC Forum Offices in ${esc(key)}'s area</summary>
+      <ul class="contacts">${forum.map(([city, phone, mail]) => `<li><span>${esc(city)}</span><span class="nums"><a href="mailto:${esc(mail)}">${esc(mail)}</a> · <a href="${telHref(phone)}">${esc(phone)}</a></span></li>`).join('')}</ul>
+      <p class="src">From <a href="${esc(contacts.forum.source)}" rel="noopener">nerc.gov.ng/forum-offices</a>, checked ${esc(checked)}.</p></details>` : '';
+  box.innerHTML = `<div class="sendto"><h3>Send it to ${esc(name)}</h3>
+    ${c.gap ? `<p class="hint">${esc(c.gap)}</p>` : ''}
+    <ul class="contacts">${lines}</ul>
+    <p class="src">From <a href="${esc(c.source)}" rel="noopener">${esc(host)}</a>, checked ${esc(checked)}. Numbers change; your bill also lists them.</p>
+    ${next}</div>`;
 }
 
 function rulesSection(area) {
@@ -215,7 +259,7 @@ async function ask(e) {
         `<li><button type="button" class="link" data-q="${esc(r.location)}">${esc(r.location)}</button>: ${esc(r.streets.slice(0, 90))}</li>`).join('')}</ul>`;
     }
   }
-  const t = await getTariffs();
+  const [t] = await Promise.all([getTariffs(), getContacts()]);
   const band = $('#band').value || (res.matches[0]?.band ?? '');
   const amount = parseFloat($('#amount').value) || 0;
   const unitsRaw = $('#units').value;
@@ -242,6 +286,16 @@ answer.addEventListener('click', async (e) => {
   if (use && state) { state.rowId = use.dataset.use; renderLetter(); $('#letter').scrollIntoView({ behavior: 'smooth' }); return; }
   const tab = e.target.closest('button[data-lang]');
   if (tab && state) { state.lang = tab.dataset.lang; renderLetter(); return; }
+  const send = e.target.closest('#sendMail');
+  if (send && contacts && state) {
+    const m = mailto(send.href.slice(7).split('?')[0], subjectFor(state.lang, state.q), $('#letterText').value);
+    send.href = m.href;
+    send.dataset.fits = String(m.fits);
+  }
+  if (send && send.dataset.fits === 'false') {
+    try { await navigator.clipboard.writeText($('#letterText').value); } catch { /* user can still copy */ }
+    $('#sendNote').textContent = 'The letter is long, so it is copied: paste it into the email that opens.';
+  }
   if (e.target.id === 'copy') {
     try { await navigator.clipboard.writeText($('#letterText').value); e.target.textContent = 'Copied'; }
     catch { $('#letterText').select(); }

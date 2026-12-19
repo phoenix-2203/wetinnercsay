@@ -39,6 +39,9 @@ The orders mark feeders for compensation but don't state an amount per customer,
 **11. Will a DisCo take the letter seriously?**
 It cites the regulator's own order, page and row, asks for a reference number, and names the deadline (15 working days) and the next step (the NERC Forum Office, or LASERC in Lagos). Those rules are on nerc.gov.ng and in the complaints standards; the rules section of every answer quotes them with sources.
 
+**11b. Where do I send it?**
+Under the letter. The app shows your DisCo's complaint email and phone, copied only from the DisCo's own website, with the link and the date we checked (19 December 2026). "Send by email" opens your own mail app with the letter in it; nothing is sent until you press send there. If the letter is too long for a mail link, it is copied so you can paste it. EEDC's site was down and YEDC lists phones only, so for those the app says so and points you to the number on your bill. For the next step it lists the NERC Forum Offices in your DisCo's area, from nerc.gov.ng. LASERC had no public complaints contact on its site when we checked, so for Lagos the app says that rather than guess.
+
 **12. Is the Pidgin right?**
 It was drafted by the builder. A native speaker should read it before it is relied on; that review is on the to-do list.
 

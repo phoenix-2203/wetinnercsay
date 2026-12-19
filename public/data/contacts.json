@@ -1,0 +1,79 @@
+{
+  "checked": "2026-12-19",
+  "note": "Only contacts each company or regulator publishes on its own website. Where a site gave none, the field is null.",
+  "discos": {
+    "IE": {
+      "email": "customercare@ikejaelectric.com",
+      "phones": ["0201 700 0250", "0201 227 2940"],
+      "source": "https://www.ikejaelectric.com/contact-us/"
+    },
+    "Eko": {
+      "email": "customercare@ekedp.com",
+      "phones": ["0708 067 1170", "0700 123 5666"],
+      "source": "https://www.ekedp.com/"
+    },
+    "AEDC": {
+      "email": "customercare@abujaelectricity.com",
+      "phones": ["0803 907 0070", "0815 214 1414 (WhatsApp)"],
+      "source": "https://www.abujaelectricity.com/contact-us"
+    },
+    "IBEDC": {
+      "email": "customercare@ibedc.com",
+      "phones": ["0700 123 9999"],
+      "source": "https://ibedc.com/customer-service"
+    },
+    "BEDC": {
+      "email": "customercomplaints@beninelectric.com",
+      "phones": ["0700 000 2332"],
+      "source": "https://beninelectric.com/?p=1099"
+    },
+    "PHED": {
+      "email": "info@phed.com.ng",
+      "phones": ["0700 2255 7433"],
+      "source": "https://phed.com.ng/?p=7603"
+    },
+    "EEDC": {
+      "email": null,
+      "phones": [],
+      "source": "https://www.enugudisco.com/",
+      "gap": "EEDC's website was down when we checked. Use the customer care number printed on your bill."
+    },
+    "KEDCO": {
+      "email": "customercare@kedco.ng",
+      "phones": ["0700 5555 1111"],
+      "source": "https://www.kedco.ng/"
+    },
+    "KAEDC": {
+      "email": "info@kadunaelectric.com",
+      "phones": ["0905 554 0389"],
+      "source": "https://kadunaelectric.com/",
+      "form": "https://kadunaelectric.com/customer/log-complaints"
+    },
+    "JED": {
+      "email": "customercare@jedplc.com",
+      "phones": ["0811 179 3291", "0706 940 3531"],
+      "source": "https://jedplc.com/"
+    },
+    "YEDC": {
+      "email": null,
+      "phones": ["0903 885 3326", "0903 885 3342"],
+      "source": "https://www.yedc.com.ng/",
+      "gap": "YEDC's website lists phone lines only."
+    }
+  },
+  "forum": {
+    "source": "https://nerc.gov.ng/forum-offices/",
+    "offices": {
+      "AEDC": [["Abuja", "0814 686 2225", "abujaforum@nerc.gov.ng"]],
+      "IBEDC": [["Osogbo", "0906 292 4604", "osogboforum@nerc.gov.ng"], ["Ilorin", "0906 292 4603", "ilorinforum@nerc.gov.ng"]],
+      "BEDC": [["Asaba", "0906 227 7247", "asabaforum@nerc.gov.ng"]],
+      "PHED": [["Port Harcourt", "0814 686 2223", "phforum@nerc.gov.ng"], ["Calabar", "0906 286 3159", "calabarforum@nerc.gov.ng"], ["Uyo", "0806 221 3248", "uyoforum@nerc.gov.ng"]],
+      "EEDC": [["Abakaliki", "0903 780 8590", "abakalikiforum@nerc.gov.ng"], ["Awka", "0903 780 8594", "awkaforum@nerc.gov.ng"]],
+      "KEDCO": [["Kano", "0814 686 2222", "kanoforum@nercng.org"], ["Katsina", "0703 170 4821", "katsinaforum@nerc.gov.ng"], ["Dutse", "0703 170 4827", "jigawaforum@nerc.gov.ng"]],
+      "KAEDC": [["Kaduna", "0810 680 7299", "kadunaforum@nerc.gov.ng"], ["Birnin Kebbi", "0906 286 3161", "birninkebbiforum@nerc.gov.ng"], ["Sokoto", "0906 286 3157", "sokotoforum@nerc.gov.ng"], ["Gusau", "0906 286 3162", "gusauforum@nerc.gov.ng"]],
+      "JED": [["Bauchi", "0906 292 4607", "bauchiforum@nerc.gov.ng"], ["Gombe", "0814 044 0079", "gombeforum@nerc.gov.ng"], ["Makurdi", "0906 227 7249", "makurdiforum@nerc.gov.ng"]],
+      "YEDC": [["Yola", "0903 780 8535", "yolaforum@nerc.gov.ng"], ["Damaturu", "0916 997 8243", "damaturuforum@nerc.gov.ng"]]
+    }
+  },
+  "laserc": "LASERC has complaints resolution panels for Lagos, but its website gave no public complaints email or phone when we checked."
+}
