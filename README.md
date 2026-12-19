@@ -139,7 +139,11 @@ npm run audit                        # every row, search, number and page checke
 - [`scripts/audit_ocr.py`](scripts/audit_ocr.py) (`npm run audit:ocr`) reads the hours on every NERC 'compensate' row a second time, at 400 dpi and one cell at a time, and lists any disagreement with the app's data.
 - [`scripts/audit_ui.py`](scripts/audit_ui.py) opens the site in Chrome: every area with a real street, a missing street and a vague word; 320 to 1280 px in light and dark; text contrast; image alt text; links; the maths and letter as a user sees them; and a script-injection attempt through the URL.
 
-What backs each statement in this README is listed in [CLAIMS.md](CLAIMS.md).
+What backs each statement in this README is listed in [CLAIMS.md](CLAIMS.md). Hard questions (Is the OCR right? Is the data current? What if my street isn't listed?) are answered in [docs/QA.md](docs/QA.md).
+
+### Updating each month
+
+Add the new orders' URLs to [`scripts/sources.json`](scripts/sources.json), then run `fetch_sources.py --pin`, `build_laserc.py`, `build_nerc.py`, `npm run audit` and `npm run verify`. If a regulator changes its table layout, the audit's S/N-gap and recall checks flag the rows that went missing.
 
 ## Credits
 
