@@ -157,11 +157,12 @@ function renderHome(redraw = false) {
   $('#homeOut').innerHTML = `
     <div class="result">
       <div><b>${num(h.perDay)}</b><span>kWh a day, about ${num(h.perMonth, 0)} kWh a month</span></div>
-      <div><b>${cost === null ? '—' : naira(cost).replace(/\.\d\d$/, '')}</b><span>a month at Band ${esc(st.band)} (${tariff ? `₦${num(tariff, 2)}/kWh + 7.5% VAT` : 'tariff not found'})</span></div>
+      <div><b>${cost === null ? '—' : naira(Math.round(cost)).replace(/\.\d\d$/, '')}</b><span>a month at Band ${esc(st.band)} (${tariff ? `₦${num(tariff, 2)}/kWh + 7.5% VAT` : 'tariff not found'})</span></div>
       <div><b>${days === null ? '—' : num(days, 0)}</b><span>${days === null ? 'days: type the units on your meter now' : `days your ${num(units)} kWh would last`}</span></div>
     </div>
     ${missing.length ? `<div class="note warn">Not counted yet, because the watts are missing: ${esc(missing.join(', '))}. Type the watts printed on the label.</div>` : ''}
-    ${g === null ? '<p class="hint">This is a guide from typical values. Once you add two meter readings below, we compare it with what your meter really shows.</p>'
+    <div class="note info"><b>This is an estimate, not your bill.</b> What you really use depends on how many hours you have light, how long each thing actually runs, how old your appliances are and the weather. Use it as a guide; your meter's own reading is always right.</div>
+    ${g === null ? '<p class="hint">Add two meter readings below and we compare this list with what your meter really shows.</p>'
       : `<div class="note info"><b>Your meter readings say ${num(meter.perDay)} kWh a day; this list says ${num(h.perDay)}.</b> ${Math.abs(g) < 0.15 ? 'They agree closely, so the list is a fair picture of your home.'
         : g < 0 ? `The list is ${num(Math.abs(g) * 100, 0)}% lower. Something on it runs longer than you think, or something is missing, like an iron, a kettle, a pump or chargers.`
         : `The list is ${num(g * 100, 0)}% higher. Some things run fewer hours than listed, often because light is off part of the day.`}</div>`}`;
